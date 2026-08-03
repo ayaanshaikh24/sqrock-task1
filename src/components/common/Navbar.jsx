@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  FaCar, 
   FaHeart, 
   FaHistory, 
   FaBars, 
@@ -21,157 +20,133 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile drawer on route change
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname]);
 
   const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Cars', path: '/cars' },
-    { name: 'About', path: '/about' },
-    { name: 'Contact', path: '/contact' },
+    { name: 'HOME', path: '/' },
+    { name: 'EXOTIC FLEET', path: '/cars' },
+    { name: 'ABOUT M', path: '/about' },
+    { name: 'CONTACT', path: '/contact' },
   ];
 
   const isActive = (path) => location.pathname === path;
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled 
-            ? 'glass-nav py-3.5 shadow-2xl shadow-black/50' 
-            : 'bg-gradient-to-b from-black/80 via-black/40 to-transparent py-5'
-        }`}
-      >
+      <header className="fixed top-0 left-0 right-0 z-40 bg-black transition-colors duration-200">
+        {/* M Tricolor Top Signature Stripe (4px) */}
+        <div className="m-stripe-divider" />
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between h-16 border-b border-[#262626]">
             
-            {/* Brand Logo */}
+            {/* BMW M Brand Wordmark */}
             <Link to="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00E5FF] to-[#7C4DFF] p-0.5 shadow-glow-cyan transition-transform duration-300 group-hover:scale-105">
-                <div className="w-full h-full bg-[#050505] rounded-[10px] flex items-center justify-center">
-                  <FaCar className="text-[#00E5FF] text-lg group-hover:rotate-12 transition-transform duration-300" />
-                </div>
-              </div>
-              <div className="flex flex-col">
-                <span className="font-extrabold text-2xl tracking-wider text-white font-sans">
-                  LUX<span className="text-[#00E5FF]">RIDE</span>
+              <div className="flex items-center gap-1">
+                {/* M Tricolor badge graphic */}
+                <div className="w-1.5 h-6 bg-[#0066b1]" />
+                <div className="w-1.5 h-6 bg-[#1c69d4]" />
+                <div className="w-1.5 h-6 bg-[#e22718]" />
+                <span className="font-extrabold text-2xl font-display tracking-tighter text-white ml-1">
+                  M
                 </span>
-                <span className="text-[9px] uppercase tracking-[0.25em] text-gray-400 font-semibold -mt-1">
-                  EXOTIC FLEET
+              </div>
+              <div className="flex flex-col border-l border-[#3c3c3c] pl-3">
+                <span className="font-black text-lg tracking-wider text-white font-display uppercase leading-none">
+                  LUX<span className="text-white">RIDE</span>
+                </span>
+                <span className="text-[9px] uppercase tracking-[2px] text-[#bbbbbb] font-sans font-semibold mt-0.5">
+                  MOTORSPORT FLEET
                 </span>
               </div>
             </Link>
 
-            {/* Desktop Navigation Links */}
+            {/* Desktop Nav Links */}
             <nav className="hidden md:flex items-center gap-8">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`relative text-sm font-semibold tracking-wide transition-colors duration-200 py-1 ${
+                  className={`text-xs font-bold uppercase tracking-[1.5px] transition-colors py-2 relative ${
                     isActive(link.path)
-                      ? 'text-[#00E5FF]'
-                      : 'text-gray-300 hover:text-white'
+                      ? 'text-white'
+                      : 'text-[#bbbbbb] hover:text-white'
                   }`}
                 >
                   {link.name}
                   {isActive(link.path) && (
-                    <motion.div
-                      layoutId="activeNavIndicator"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#00E5FF] to-[#7C4DFF] rounded-full"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
+                    <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-white" />
                   )}
                 </Link>
               ))}
             </nav>
 
-            {/* Desktop Action Icons & CTA */}
+            {/* Desktop Actions */}
             <div className="hidden md:flex items-center gap-4">
-              {/* Compare Quick Button */}
               {compareList.length > 0 && (
                 <button
                   onClick={() => navigate('/cars?compare=true')}
-                  className="relative p-2.5 rounded-xl glass-card text-gray-300 hover:text-[#00E5FF] transition-all hover:border-[#00E5FF]/40"
+                  className="relative w-10 h-10 rounded-full bg-[#1a1a1a] border border-[#3c3c3c] flex items-center justify-center text-[#bbbbbb] hover:text-white hover:border-white transition-all"
                   title="Compare Selected Cars"
                 >
-                  <FaBalanceScale className="text-base" />
-                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#7C4DFF] text-[10px] font-bold text-white flex items-center justify-center">
+                  <FaBalanceScale className="text-xs" />
+                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#1c69d4] text-[9px] font-bold text-white flex items-center justify-center">
                     {compareList.length}
                   </span>
                 </button>
               )}
 
-              {/* Favorites Link */}
               <Link
                 to="/favorites"
-                className="relative p-2.5 rounded-xl glass-card text-gray-300 hover:text-[#00E5FF] transition-all hover:border-[#00E5FF]/40"
-                title="Your Wishlist"
+                className="relative w-10 h-10 rounded-full bg-[#1a1a1a] border border-[#3c3c3c] flex items-center justify-center text-[#bbbbbb] hover:text-white hover:border-white transition-all"
+                title="Wishlist"
               >
-                <FaHeart className={`text-base ${favorites.length > 0 ? 'text-rose-500' : ''}`} />
+                <FaHeart className={`text-xs ${favorites.length > 0 ? 'text-[#e22718]' : ''}`} />
                 {favorites.length > 0 && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#00E5FF] text-[10px] font-bold text-black flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#e22718] text-[9px] font-bold text-white flex items-center justify-center">
                     {favorites.length}
                   </span>
                 )}
               </Link>
 
-              {/* Booking History Link */}
               <Link
                 to="/history"
-                className="relative p-2.5 rounded-xl glass-card text-gray-300 hover:text-[#00E5FF] transition-all hover:border-[#00E5FF]/40"
-                title="Booking History"
+                className="relative w-10 h-10 rounded-full bg-[#1a1a1a] border border-[#3c3c3c] flex items-center justify-center text-[#bbbbbb] hover:text-white hover:border-white transition-all"
+                title="Reservations"
               >
-                <FaHistory className="text-base" />
+                <FaHistory className="text-xs" />
                 {bookings.length > 0 && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#7C4DFF] text-[10px] font-bold text-white flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#0066b1] text-[9px] font-bold text-white flex items-center justify-center">
                     {bookings.length}
                   </span>
                 )}
               </Link>
 
-              {/* Primary Book Now CTA */}
-              <Link
-                to="/booking"
-                className="btn-gradient px-5 py-2.5 rounded-xl text-sm font-bold text-black flex items-center gap-2 tracking-wide"
-              >
-                <span>Book Now</span>
-                <FaArrowRight className="text-xs" />
+              <Link to="/booking" className="btn-bmw">
+                <span>BOOK VEHICLE</span>
+                <FaArrowRight className="text-[10px]" />
               </Link>
             </div>
 
-            {/* Mobile Hamburger Toggle */}
+            {/* Mobile Hamburger */}
             <div className="flex md:hidden items-center gap-3">
-              <Link
-                to="/favorites"
-                className="relative p-2 text-gray-300 hover:text-white"
-              >
-                <FaHeart className={`text-lg ${favorites.length > 0 ? 'text-rose-500' : ''}`} />
-                {favorites.length > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#00E5FF] text-[9px] font-bold text-black flex items-center justify-center">
-                    {favorites.length}
-                  </span>
-                )}
+              <Link to="/favorites" className="p-2 text-[#bbbbbb] hover:text-white">
+                <FaHeart className={`text-base ${favorites.length > 0 ? 'text-[#e22718]' : ''}`} />
               </Link>
-
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="p-2 rounded-xl glass-card text-gray-200 hover:text-white focus:outline-none"
+                className="w-10 h-10 rounded-full bg-[#1a1a1a] border border-[#3c3c3c] flex items-center justify-center text-white"
                 aria-label="Toggle menu"
               >
-                {mobileOpen ? <FaTimes className="text-xl text-[#00E5FF]" /> : <FaBars className="text-xl" />}
+                {mobileOpen ? <FaTimes className="text-base" /> : <FaBars className="text-base" />}
               </button>
             </div>
 
@@ -179,61 +154,40 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Drawer Overlay */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="fixed top-[70px] left-0 right-0 z-30 glass-nav border-b border-white/10 md:hidden overflow-hidden"
+            className="fixed top-[68px] left-0 right-0 z-30 bg-black border-b border-[#3c3c3c] md:hidden overflow-hidden"
           >
+            <div className="m-stripe-divider" />
             <div className="px-6 py-6 flex flex-col gap-4">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-base font-semibold py-2 px-3 rounded-lg transition-colors ${
-                    isActive(link.path)
-                      ? 'bg-[#00E5FF]/10 text-[#00E5FF] border-l-2 border-[#00E5FF]'
-                      : 'text-gray-300 hover:bg-white/5 hover:text-white'
+                  className={`text-sm font-bold tracking-[1.5px] uppercase py-2.5 border-b border-[#262626] ${
+                    isActive(link.path) ? 'text-white pl-2 border-l-2 border-l-white' : 'text-[#bbbbbb]'
                   }`}
                 >
                   {link.name}
                 </Link>
               ))}
 
-              <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
-                <Link
-                  to="/favorites"
-                  className="flex items-center justify-between text-gray-300 hover:text-white py-2 px-3"
-                >
-                  <span className="flex items-center gap-2">
-                    <FaHeart className="text-rose-500" /> Favorites / Wishlist
-                  </span>
-                  <span className="px-2 py-0.5 text-xs rounded-full bg-[#00E5FF]/20 text-[#00E5FF] font-bold">
-                    {favorites.length}
-                  </span>
+              <div className="pt-4 flex flex-col gap-3">
+                <Link to="/favorites" className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#bbbbbb] py-2">
+                  <span>WISHLIST</span>
+                  <span className="px-2 py-0.5 bg-[#e22718] text-white text-[10px]">{favorites.length}</span>
                 </Link>
-
-                <Link
-                  to="/history"
-                  className="flex items-center justify-between text-gray-300 hover:text-white py-2 px-3"
-                >
-                  <span className="flex items-center gap-2">
-                    <FaHistory className="text-[#7C4DFF]" /> My Bookings
-                  </span>
-                  <span className="px-2 py-0.5 text-xs rounded-full bg-[#7C4DFF]/20 text-[#7C4DFF] font-bold">
-                    {bookings.length}
-                  </span>
+                <Link to="/history" className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#bbbbbb] py-2">
+                  <span>RESERVATIONS</span>
+                  <span className="px-2 py-0.5 bg-[#0066b1] text-white text-[10px]">{bookings.length}</span>
                 </Link>
-
-                <Link
-                  to="/booking"
-                  className="btn-gradient text-center py-3 rounded-xl font-bold text-black shadow-lg shadow-[#00E5FF]/20 mt-2"
-                >
-                  Book Your Hypercar
+                <Link to="/booking" className="btn-bmw-filled text-center mt-2">
+                  BOOK VEHICLE NOW
                 </Link>
               </div>
             </div>

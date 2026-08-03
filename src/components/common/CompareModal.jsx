@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaTimes, FaTachometerAlt, FaGasPump, FaCogs, FaCheck, FaTrash } from 'react-icons/fa';
+import { FaTimes, FaTrash } from 'react-icons/fa';
 import { useApp } from '../../context/AppContext';
 import { useNavigate } from 'react-router-dom';
 
@@ -14,121 +14,120 @@ export default function CompareModal({ isOpen, onClose }) {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-5xl glass-panel rounded-2xl border border-white/15 p-6 shadow-2xl overflow-hidden"
-        >
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md overflow-y-auto">
+        <div className="relative w-full max-w-5xl bg-black border border-[#3c3c3c] rounded-none p-6 shadow-2xl overflow-hidden">
+          
+          {/* M Tricolor Top Bar */}
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0066b1] via-[#1c69d4] to-[#e22718]" />
+
           {/* Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-white/10">
+          <div className="flex items-center justify-between pb-4 border-b border-[#262626]">
             <div>
-              <h2 className="text-2xl font-extrabold text-white">Car Specification Comparison</h2>
-              <p className="text-xs text-gray-400">Comparing {selectedCars.length} selected luxury vehicles side-by-side</p>
+              <h2 className="text-2xl font-extrabold font-display uppercase tracking-tight text-white">VEHICLE SPECIFICATION COMPARISON</h2>
+              <p className="text-xs text-[#bbbbbb] font-light">Comparing {selectedCars.length} selected high-performance models side-by-side</p>
             </div>
             <div className="flex items-center gap-3">
               <button
                 onClick={clearCompare}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/20 text-red-400 hover:bg-red-500/30 text-xs font-semibold"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#e22718]/10 border border-[#e22718]/40 text-[#e22718] text-xs font-bold uppercase tracking-wider"
               >
-                <FaTrash /> Clear All
+                <FaTrash className="text-xs" /> CLEAR ALL
               </button>
               <button
                 onClick={onClose}
-                className="p-2 rounded-xl glass-card text-gray-400 hover:text-white"
+                className="w-9 h-9 rounded-full bg-[#1a1a1a] border border-[#3c3c3c] text-white flex items-center justify-center hover:border-white"
               >
-                <FaTimes className="text-lg" />
+                <FaTimes className="text-xs" />
               </button>
             </div>
           </div>
 
-          {/* Comparison Table */}
+          {/* Comparison Spec Cells Table */}
           <div className="mt-6 overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr>
-                  <th className="p-3 text-gray-400 font-semibold w-1/4">Vehicle</th>
+                  <th className="p-3 text-[#7e7e7e] font-bold uppercase tracking-[1.5px] w-1/4">SPECIFICATION</th>
                   {selectedCars.map(car => (
                     <th key={car.id} className="p-3 text-center min-w-[200px]">
-                      <div className="relative group">
+                      <div className="relative group bg-[#1a1a1a] p-3 border border-[#3c3c3c]">
                         <img
                           src={car.image}
                           alt={car.model}
-                          className="w-full h-28 object-cover rounded-xl border border-white/10 mb-2"
+                          className="w-full h-28 object-cover border border-[#262626] mb-2"
                         />
                         <button
                           onClick={() => toggleCompare(car.id)}
-                          className="absolute top-1 right-1 p-1.5 rounded-full bg-black/70 text-gray-400 hover:text-red-400"
+                          className="absolute top-2 right-2 p-1 bg-black text-[#7e7e7e] hover:text-white"
                         >
                           <FaTimes />
                         </button>
-                        <div className="font-bold text-sm text-white">{car.brand} {car.model}</div>
-                        <div className="text-base font-extrabold text-[#00E5FF] mt-1">${car.pricePerDay} <span className="text-[10px] text-gray-400">/day</span></div>
+                        <div className="font-extrabold text-sm font-display uppercase text-white">{car.brand} {car.model}</div>
+                        <div className="text-lg font-black font-display text-white mt-1">${car.pricePerDay} <span className="text-[10px] text-[#7e7e7e]">/DAY</span></div>
                       </div>
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
-                <tr>
-                  <td className="p-3 font-bold text-gray-300">Horsepower</td>
+              <tbody className="divide-y divide-[#262626]">
+                <tr className="bg-[#0d0d0d]">
+                  <td className="p-3 font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">HORSEPOWER</td>
                   {selectedCars.map(car => (
-                    <td key={car.id} className="p-3 text-center font-semibold text-white">
+                    <td key={car.id} className="p-3 text-center font-extrabold font-display text-base text-white">
                       {car.horsepower} HP
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="p-3 font-bold text-gray-300">0 - 60 mph</td>
+                  <td className="p-3 font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">0 - 60 MPH</td>
                   {selectedCars.map(car => (
-                    <td key={car.id} className="p-3 text-center font-semibold text-[#00E5FF]">
+                    <td key={car.id} className="p-3 text-center font-extrabold font-display text-base text-[#1c69d4]">
                       {car.acceleration}
                     </td>
                   ))}
                 </tr>
-                <tr>
-                  <td className="p-3 font-bold text-gray-300">Top Speed</td>
+                <tr className="bg-[#0d0d0d]">
+                  <td className="p-3 font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">TOP SPEED</td>
                   {selectedCars.map(car => (
-                    <td key={car.id} className="p-3 text-center font-semibold text-white">
-                      {car.topSpeed} km/h
+                    <td key={car.id} className="p-3 text-center font-extrabold font-display text-base text-white">
+                      {car.topSpeed} KM/H
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="p-3 font-bold text-gray-300">Engine / Powertrain</td>
+                  <td className="p-3 font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">ENGINE / POWERTRAIN</td>
                   {selectedCars.map(car => (
-                    <td key={car.id} className="p-3 text-center text-gray-300">
+                    <td key={car.id} className="p-3 text-center text-[#bbbbbb] font-light">
                       {car.engine}
                     </td>
                   ))}
                 </tr>
-                <tr>
-                  <td className="p-3 font-bold text-gray-300">Transmission</td>
+                <tr className="bg-[#0d0d0d]">
+                  <td className="p-3 font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">TRANSMISSION</td>
                   {selectedCars.map(car => (
-                    <td key={car.id} className="p-3 text-center text-gray-300">
+                    <td key={car.id} className="p-3 text-center text-[#bbbbbb] font-light">
                       {car.transmission}
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="p-3 font-bold text-gray-300">Fuel Type</td>
+                  <td className="p-3 font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">FUEL TYPE</td>
                   {selectedCars.map(car => (
-                    <td key={car.id} className="p-3 text-center text-gray-300">
+                    <td key={car.id} className="p-3 text-center text-[#bbbbbb] font-light">
                       {car.fuel}
                     </td>
                   ))}
                 </tr>
-                <tr>
-                  <td className="p-3 font-bold text-gray-300">Seating Capacity</td>
+                <tr className="bg-[#0d0d0d]">
+                  <td className="p-3 font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">SEATING CAPACITY</td>
                   {selectedCars.map(car => (
-                    <td key={car.id} className="p-3 text-center text-gray-300">
-                      {car.seats} Passengers
+                    <td key={car.id} className="p-3 text-center text-[#bbbbbb] font-light">
+                      {car.seats} PASSENGERS
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="p-3 font-bold text-gray-300">Action</td>
+                  <td className="p-3 font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">ACTION</td>
                   {selectedCars.map(car => (
                     <td key={car.id} className="p-3 text-center">
                       <button
@@ -136,9 +135,9 @@ export default function CompareModal({ isOpen, onClose }) {
                           onClose();
                           navigate(`/booking?carId=${car.id}`);
                         }}
-                        className="w-full btn-gradient py-2 rounded-xl font-bold text-black text-xs"
+                        className="w-full btn-bmw-filled py-2 text-[11px]"
                       >
-                        Book This Car
+                        RESERVE MODEL
                       </button>
                     </td>
                   ))}
@@ -146,7 +145,8 @@ export default function CompareModal({ isOpen, onClose }) {
               </tbody>
             </table>
           </div>
-        </motion.div>
+
+        </div>
       </div>
     </AnimatePresence>
   );

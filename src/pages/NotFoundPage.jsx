@@ -1,43 +1,38 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { FaCar, FaHome, FaTachometerAlt } from 'react-icons/fa';
+import { FaHome, FaTachometerAlt } from 'react-icons/fa';
 
 export default function NotFoundPage() {
   useEffect(() => {
-    document.title = '404 Page Not Found | LuxRide';
+    document.title = '404 Off The Grid | BMW M LUXRIDE';
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#050505] flex items-center justify-center p-4">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5 }}
-        className="glass-panel p-10 sm:p-16 rounded-3xl border border-white/10 text-center space-y-6 max-w-xl w-full shadow-2xl relative overflow-hidden"
-      >
-        <div className="w-24 h-24 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30 flex items-center justify-center mx-auto text-[#00E5FF] text-4xl shadow-glow-cyan">
-          <FaTachometerAlt className="animate-pulse" />
+    <main className="min-h-screen bg-black flex items-center justify-center p-4">
+      <div className="bg-[#1a1a1a] p-10 sm:p-16 border border-[#3c3c3c] text-center space-y-6 max-w-xl w-full shadow-2xl relative overflow-hidden">
+        
+        {/* M Tricolor Top Bar */}
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0066b1] via-[#1c69d4] to-[#e22718]" />
+
+        <div className="w-20 h-20 bg-black border border-[#3c3c3c] mx-auto flex items-center justify-center text-[#1c69d4] text-3xl">
+          <FaTachometerAlt />
         </div>
 
         <div className="space-y-2">
-          <div className="text-6xl font-black text-gradient">404</div>
-          <h1 className="text-2xl font-bold text-white">Off the Grid</h1>
-          <p className="text-gray-400 text-sm leading-relaxed">
-            The page or vehicle location you are looking for has been moved, re-routed, or taken on a track lap.
+          <div className="text-6xl font-extrabold font-display text-white">404</div>
+          <h1 className="text-2xl font-bold font-display uppercase tracking-tight text-white">OFF THE GRID</h1>
+          <p className="text-xs font-light text-[#bbbbbb] leading-relaxed">
+            The route or vehicle specification you are looking for has been moved, re-routed, or taken on a track lap.
           </p>
         </div>
 
         <div className="pt-4">
-          <Link
-            to="/"
-            className="btn-gradient px-8 py-3.5 rounded-xl font-extrabold text-sm text-black inline-flex items-center gap-2 shadow-lg shadow-[#00E5FF]/20"
-          >
+          <Link to="/" className="btn-bmw-filled text-xs">
             <FaHome className="text-xs" />
-            <span>Return to Supercar Garage</span>
+            <span>RETURN TO GARAGE</span>
           </Link>
         </div>
-      </motion.div>
+      </div>
     </main>
   );
 }

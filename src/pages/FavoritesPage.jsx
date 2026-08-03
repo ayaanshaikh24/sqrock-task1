@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { FaHeart, FaArrowRight, FaTrash } from 'react-icons/fa';
+import { FaHeart, FaArrowRight } from 'react-icons/fa';
 import CarCard from '../components/common/CarCard';
 import { useApp } from '../context/AppContext';
 
@@ -9,47 +8,42 @@ export default function FavoritesPage() {
   const { favorites, cars } = useApp();
 
   useEffect(() => {
-    document.title = 'My Wishlist | LuxRide';
+    document.title = 'Saved Vehicles | BMW M LUXRIDE';
     window.scrollTo(0, 0);
   }, []);
 
   const favoriteCars = cars.filter(c => favorites.includes(c.id));
 
   return (
-    <main className="min-h-screen bg-[#050505] pt-28 pb-20">
+    <main className="min-h-screen bg-black pt-28 pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 border-b border-[#262626] pb-6">
           <div>
-            <span className="text-xs font-extrabold uppercase tracking-widest text-rose-500 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/30">
-              SAVED VEHICLES
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-3">
-              Your <span className="text-gradient">Dream Wishlist</span>
+            <div className="m-stripe-badge mb-2" />
+            <h1 className="text-4xl sm:text-6xl font-extrabold font-display text-white tracking-tight uppercase">
+              SAVED <span className="text-[#1c69d4]">WISHLIST</span>
             </h1>
           </div>
           
-          <div className="text-sm font-semibold text-gray-400">
-            Saved Vehicles: <span className="text-[#00E5FF] font-bold">{favoriteCars.length}</span>
+          <div className="text-xs font-bold uppercase tracking-[1.5px] text-[#7e7e7e]">
+            SAVED MODELS: <span className="text-white">{favoriteCars.length}</span>
           </div>
         </div>
 
         {favoriteCars.length === 0 ? (
-          <div className="glass-panel p-16 rounded-3xl border border-white/10 text-center space-y-5 max-w-xl mx-auto">
-            <div className="w-16 h-16 rounded-full bg-rose-500/10 border border-rose-500/30 flex items-center justify-center mx-auto text-rose-500 text-2xl">
+          <div className="bg-[#1a1a1a] p-16 border border-[#3c3c3c] text-center space-y-5 max-w-xl mx-auto">
+            <div className="w-14 h-14 bg-black border border-[#3c3c3c] flex items-center justify-center mx-auto text-[#e22718] text-xl">
               <FaHeart />
             </div>
-            <h2 className="text-2xl font-bold text-white">Your Wishlist is Empty</h2>
-            <p className="text-gray-400 text-sm leading-relaxed">
-              Explore our exotic supercar fleet and click the heart icon on any vehicle to save it to your personal garage.
+            <h2 className="text-2xl font-bold font-display uppercase text-white">YOUR WISHLIST IS EMPTY</h2>
+            <p className="text-xs font-light text-[#bbbbbb] leading-relaxed">
+              Explore our exotic fleet catalog and click the heart icon on any model to save it to your personal garage.
             </p>
-            <Link
-              to="/cars"
-              className="btn-gradient px-8 py-3.5 rounded-xl font-extrabold text-sm text-black inline-flex items-center gap-2"
-            >
-              <span>Browse Fleet</span>
-              <FaArrowRight className="text-xs" />
+            <Link to="/cars" className="btn-bmw-filled text-xs">
+              <span>BROWSE FLEET</span>
+              <FaArrowRight className="text-[10px]" />
             </Link>
           </div>
         ) : (

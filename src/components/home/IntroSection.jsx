@@ -4,99 +4,80 @@ import { FaGem, FaTrophy, FaRocket, FaCheckCircle } from 'react-icons/fa';
 
 export default function IntroSection() {
   return (
-    <section className="py-24 bg-[#050505] relative overflow-hidden border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section className="py-24 bg-black relative border-t border-[#262626]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#00E5FF] px-3.5 py-1.5 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30">
-            THE LUXRIDE EXPERIENCE
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Redefining High-Performance <span className="text-gradient">Luxury Mobility</span>
+          <div className="m-stripe-badge mx-auto" />
+          <h2 className="text-3xl sm:text-5xl font-extrabold font-display text-white tracking-tight uppercase">
+            MOTORSPORT ENGINEERING <br />
+            <span className="text-[#1c69d4]">MOBILITY</span>
           </h2>
-          <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
-            Founded for connoisseurs of engineering perfection. LuxRide provides friction-free access to the world’s most coveted hypercars and exotic vehicles.
+          <p className="text-[#bbbbbb] text-sm sm:text-base font-light leading-relaxed">
+            Curated exclusively for drivers who demand precision engineering, instant response, and pure driving pleasure.
           </p>
         </div>
 
         {/* 3 Grid Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           
-          {/* Card 1: Who We Are */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="glass-card p-8 rounded-3xl border border-white/10 hover:border-[#00E5FF]/40 transition-all duration-300 group"
-          >
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#00E5FF] to-cyan-700 flex items-center justify-center text-black font-bold text-2xl mb-6 shadow-glow-cyan group-hover:scale-110 transition-transform">
+          {/* Card 1 */}
+          <div className="bg-[#1a1a1a] p-8 border border-[#3c3c3c] hover:border-white transition-colors duration-200 space-y-4">
+            <div className="w-12 h-12 bg-black border border-[#3c3c3c] flex items-center justify-center text-[#0066b1] text-xl">
               <FaGem />
             </div>
-            <h3 className="text-2xl font-bold text-white mb-3">Who We Are</h3>
-            <p className="text-gray-400 text-sm leading-relaxed mb-4">
-              We are a boutique car rental boutique operating across major metropolitan hubs. Our fleet is strictly curated to include only pristine, top-tier automotive masterpieces.
+            <h3 className="text-2xl font-bold font-display text-white uppercase">FACTORY-DIRECT FLEET</h3>
+            <p className="text-[#bbbbbb] text-xs font-light leading-relaxed">
+              Our high-performance fleet is privately owned, ceramic-coated, and maintained strictly by factory-certified mechanics.
             </p>
-            <ul className="space-y-2 text-xs text-gray-300">
+            <ul className="space-y-2 text-xs font-light text-[#bbbbbb] pt-2 border-t border-[#262626]">
               <li className="flex items-center gap-2">
-                <FaCheckCircle className="text-[#00E5FF]" /> 100% Owned Private Exotic Fleet
+                <FaCheckCircle className="text-[#0066b1] text-xs" /> 100% Owned Private Garage
               </li>
               <li className="flex items-center gap-2">
-                <FaCheckCircle className="text-[#00E5FF]" /> White-Glove VIP Chauffeur Service
+                <FaCheckCircle className="text-[#0066b1] text-xs" /> White-Glove VIP Chauffeurs
               </li>
             </ul>
-          </motion.div>
+          </div>
 
-          {/* Card 2: Our Mission */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="glass-card p-8 rounded-3xl border border-white/10 hover:border-[#7C4DFF]/40 transition-all duration-300 group"
-          >
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#7C4DFF] to-purple-800 flex items-center justify-center text-white font-bold text-2xl mb-6 shadow-glow-purple group-hover:scale-110 transition-transform">
+          {/* Card 2 */}
+          <div className="bg-[#1a1a1a] p-8 border border-[#3c3c3c] hover:border-white transition-colors duration-200 space-y-4">
+            <div className="w-12 h-12 bg-black border border-[#3c3c3c] flex items-center justify-center text-[#1c69d4] text-xl">
               <FaRocket />
             </div>
-            <h3 className="text-2xl font-bold text-white mb-3">Our Mission</h3>
-            <p className="text-gray-400 text-sm leading-relaxed mb-4">
-              To eliminate bureaucracy in luxury car rentals. Experience seamless digital booking, instant driver authorization, and instant key handoff in under 60 seconds.
+            <h3 className="text-2xl font-bold font-display text-white uppercase">ZERO FRICTION BOOKING</h3>
+            <p className="text-[#bbbbbb] text-xs font-light leading-relaxed">
+              No non-transparent security deposits, no excessive paperwork. Complete instant digital key assignment in under 60 seconds.
             </p>
-            <ul className="space-y-2 text-xs text-gray-300">
+            <ul className="space-y-2 text-xs font-light text-[#bbbbbb] pt-2 border-t border-[#262626]">
               <li className="flex items-center gap-2">
-                <FaCheckCircle className="text-[#7C4DFF]" /> Instant Online Reservation
+                <FaCheckCircle className="text-[#1c69d4] text-xs" /> Instant Driver Verification
               </li>
               <li className="flex items-center gap-2">
-                <FaCheckCircle className="text-[#7C4DFF]" /> Zero Paperwork Friction
+                <FaCheckCircle className="text-[#1c69d4] text-xs" /> Zero Paperwork Hassle
               </li>
             </ul>
-          </motion.div>
+          </div>
 
-          {/* Card 3: Why Choose Us */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="glass-card p-8 rounded-3xl border border-white/10 hover:border-[#00E5FF]/40 transition-all duration-300 group"
-          >
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#00E5FF] to-[#7C4DFF] flex items-center justify-center text-black font-bold text-2xl mb-6 shadow-glow-cyan group-hover:scale-110 transition-transform">
+          {/* Card 3 */}
+          <div className="bg-[#1a1a1a] p-8 border border-[#3c3c3c] hover:border-white transition-colors duration-200 space-y-4">
+            <div className="w-12 h-12 bg-black border border-[#3c3c3c] flex items-center justify-center text-[#e22718] text-xl">
               <FaTrophy />
             </div>
-            <h3 className="text-2xl font-bold text-white mb-3">Unmatched Quality</h3>
-            <p className="text-gray-400 text-sm leading-relaxed mb-4">
-              Every single vehicle undergoes rigorous 120-point mechanical inspection, full ceramic detailing, and complete factory calibration prior to every dropoff.
+            <h3 className="text-2xl font-bold font-display text-white uppercase">120-POINT CALIBRATION</h3>
+            <p className="text-[#bbbbbb] text-xs font-light leading-relaxed">
+              Every supercar undergoes a rigorous 120-point mechanical telemetry audit prior to every customer handover.
             </p>
-            <ul className="space-y-2 text-xs text-gray-300">
+            <ul className="space-y-2 text-xs font-light text-[#bbbbbb] pt-2 border-t border-[#262626]">
               <li className="flex items-center gap-2">
-                <FaCheckCircle className="text-[#00E5FF]" /> 120-Point Mechanical Audit
+                <FaCheckCircle className="text-[#e22718] text-xs" /> Telemetry & Track Inspection
               </li>
               <li className="flex items-center gap-2">
-                <FaCheckCircle className="text-[#00E5FF]" /> Guaranteed Exact Model Match
+                <FaCheckCircle className="text-[#e22718] text-xs" /> Guaranteed Exact Model Match
               </li>
             </ul>
-          </motion.div>
+          </div>
 
         </div>
 

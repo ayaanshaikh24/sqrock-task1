@@ -1,17 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { 
   FaCalendarAlt, 
-  FaMapMarkerAlt, 
   FaUser, 
-  FaEnvelope, 
-  FaPhone, 
   FaCar, 
-  FaCheckCircle, 
   FaShieldAlt, 
-  FaCreditCard, 
-  FaArrowRight 
+  FaCreditCard 
 } from 'react-icons/fa';
 import { useApp } from '../context/AppContext';
 
@@ -30,7 +24,6 @@ export default function BookingPage() {
   const [pickupLocation, setPickupLocation] = useState('Los Angeles International Airport (LAX)');
   const [pickupDate, setPickupDate] = useState('2026-08-10');
   const [returnDate, setReturnDate] = useState('2026-08-14');
-  const [specialRequests, setSpecialRequests] = useState('');
   
   // Addons State
   const [addons, setAddons] = useState({
@@ -39,17 +32,15 @@ export default function BookingPage() {
     unlimitedMileage: false, // $75/day
   });
 
-  // Validation Error State
   const [errors, setErrors] = useState({});
 
   useEffect(() => {
-    document.title = 'Reserve Supercar | LuxRide';
+    document.title = 'Reserve Vehicle | BMW M LUXRIDE';
     window.scrollTo(0, 0);
   }, []);
 
   const selectedCar = cars.find(c => c.id === selectedCarId) || cars[0];
 
-  // Calculate rental days
   const calculateDays = () => {
     const start = new Date(pickupDate);
     const end = new Date(returnDate);
@@ -67,7 +58,7 @@ export default function BookingPage() {
   if (addons.unlimitedMileage) addonCostPerDay += 75;
 
   const totalAddonCost = addonCostPerDay * rentalDays;
-  const taxesAndFees = Math.round(baseCost * 0.08); // 8% service tax
+  const taxesAndFees = Math.round(baseCost * 0.08);
   const grandTotal = baseCost + totalAddonCost + taxesAndFees;
 
   const handleSubmit = (e) => {
@@ -83,11 +74,10 @@ export default function BookingPage() {
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
-      showToast('Please fix the errors in the booking form', 'warning');
+      showToast('Please fix the highlighted errors in your reservation', 'warning');
       return;
     }
 
-    // Generate random booking ID
     const bookingId = `LUX-${Math.floor(10000 + Math.random() * 90000)}-${selectedCar.brand.slice(0,2).toUpperCase()}`;
 
     const bookingObject = {
@@ -113,272 +103,266 @@ export default function BookingPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#050505] pt-28 pb-20">
+    <main className="min-h-screen bg-black pt-28 pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Title */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#00E5FF] px-3.5 py-1.5 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30">
-            RESERVATION CONCIERGE
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Reserve Your <span className="text-gradient">Hypercar</span>
+          <div className="m-stripe-badge mx-auto" />
+          <h1 className="text-3xl sm:text-5xl font-extrabold font-display text-white tracking-tight uppercase">
+            RESERVE YOUR <span className="text-[#1c69d4]">VEHICLE</span>
           </h1>
-          <p className="text-gray-400 text-sm sm:text-base">
+          <p className="text-[#bbbbbb] text-sm sm:text-base font-light">
             Complete the form below for instant digital key assignment and white-glove doorstep delivery.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
-          {/* Form Fields Left Column */}
+          {/* Form Fields Left */}
           <div className="lg:col-span-8 space-y-8">
             
             {/* Step 1: Select Vehicle */}
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 space-y-4">
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <FaCar className="text-[#00E5FF]" /> Step 1: Vehicle Selection
+            <div className="bg-[#1a1a1a] p-6 sm:p-8 border border-[#3c3c3c] space-y-4">
+              <h3 className="text-xl font-bold font-display uppercase tracking-tight text-white flex items-center gap-2">
+                <FaCar className="text-[#1c69d4]" /> STEP 1: VEHICLE SELECTION
               </h3>
 
-              <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-gray-300">Choose Supercar</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">CHOOSE MODEL</label>
                 <select
                   value={selectedCarId}
                   onChange={(e) => setSelectedCarId(e.target.value)}
-                  className="w-full bg-[#111111] border border-white/15 rounded-xl py-3 px-4 text-sm text-white focus:outline-none focus:border-[#00E5FF]"
+                  className="w-full bg-black border border-[#3c3c3c] py-3 px-4 text-xs font-light text-white focus:outline-none focus:border-white uppercase"
                 >
                   {cars.map(c => (
                     <option key={c.id} value={c.id}>
-                      {c.brand} {c.model} (${c.pricePerDay}/day - {c.category})
+                      {c.brand} {c.model} (${c.pricePerDay}/DAY - {c.category.toUpperCase()})
                     </option>
                   ))}
                 </select>
               </div>
             </div>
 
-            {/* Step 2: Personal Details */}
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 space-y-5">
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <FaUser className="text-[#7C4DFF]" /> Step 2: Driver Details
+            {/* Step 2: Driver Details */}
+            <div className="bg-[#1a1a1a] p-6 sm:p-8 border border-[#3c3c3c] space-y-5">
+              <h3 className="text-xl font-bold font-display uppercase tracking-tight text-white flex items-center gap-2">
+                <FaUser className="text-[#0066b1]" /> STEP 2: DRIVER DETAILS
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-gray-300">Full Name *</label>
+                  <label className="text-xs font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">FULL NAME *</label>
                   <input
                     type="text"
-                    placeholder="e.g. Alexander Vance"
+                    placeholder="E.G. ALEXANDER VANCE"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className={`w-full bg-[#111111] border rounded-xl py-3 px-4 text-sm text-white focus:outline-none ${
-                      errors.fullName ? 'border-red-500' : 'border-white/15 focus:border-[#00E5FF]'
+                    className={`w-full bg-black border py-3 px-4 text-xs font-light text-white uppercase focus:outline-none ${
+                      errors.fullName ? 'border-red-500' : 'border-[#3c3c3c] focus:border-white'
                     }`}
                   />
-                  {errors.fullName && <p className="text-xs text-red-400">{errors.fullName}</p>}
+                  {errors.fullName && <p className="text-xs text-red-400 font-light">{errors.fullName}</p>}
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-gray-300">Email Address *</label>
+                  <label className="text-xs font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">EMAIL ADDRESS *</label>
                   <input
                     type="email"
-                    placeholder="alexander@example.com"
+                    placeholder="ALEXANDER@EXAMPLE.COM"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className={`w-full bg-[#111111] border rounded-xl py-3 px-4 text-sm text-white focus:outline-none ${
-                      errors.email ? 'border-red-500' : 'border-white/15 focus:border-[#00E5FF]'
+                    className={`w-full bg-black border py-3 px-4 text-xs font-light text-white focus:outline-none ${
+                      errors.email ? 'border-red-500' : 'border-[#3c3c3c] focus:border-white'
                     }`}
                   />
-                  {errors.email && <p className="text-xs text-red-400">{errors.email}</p>}
+                  {errors.email && <p className="text-xs text-red-400 font-light">{errors.email}</p>}
                 </div>
 
                 <div className="space-y-1.5 sm:col-span-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-gray-300">Phone Number *</label>
+                  <label className="text-xs font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">PHONE NUMBER *</label>
                   <input
                     type="tel"
                     placeholder="+1 (555) 019-2834"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className={`w-full bg-[#111111] border rounded-xl py-3 px-4 text-sm text-white focus:outline-none ${
-                      errors.phone ? 'border-red-500' : 'border-white/15 focus:border-[#00E5FF]'
+                    className={`w-full bg-black border py-3 px-4 text-xs font-light text-white focus:outline-none ${
+                      errors.phone ? 'border-red-500' : 'border-[#3c3c3c] focus:border-white'
                     }`}
                   />
-                  {errors.phone && <p className="text-xs text-red-400">{errors.phone}</p>}
+                  {errors.phone && <p className="text-xs text-red-400 font-light">{errors.phone}</p>}
                 </div>
               </div>
             </div>
 
-            {/* Step 3: Logistics & Dates */}
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 space-y-5">
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <FaCalendarAlt className="text-[#00E5FF]" /> Step 3: Logistics & Schedule
+            {/* Step 3: Logistics */}
+            <div className="bg-[#1a1a1a] p-6 sm:p-8 border border-[#3c3c3c] space-y-5">
+              <h3 className="text-xl font-bold font-display uppercase tracking-tight text-white flex items-center gap-2">
+                <FaCalendarAlt className="text-[#1c69d4]" /> STEP 3: LOGISTICS & SCHEDULE
               </h3>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-gray-300">Pickup / Dropoff Location</label>
+                <label className="text-xs font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">PICKUP / DROPOFF LOCATION</label>
                 <select
                   value={pickupLocation}
                   onChange={(e) => setPickupLocation(e.target.value)}
-                  className="w-full bg-[#111111] border border-white/15 rounded-xl py-3 px-4 text-sm text-white focus:outline-none focus:border-[#00E5FF]"
+                  className="w-full bg-black border border-[#3c3c3c] py-3 px-4 text-xs font-light text-white uppercase focus:outline-none focus:border-white"
                 >
-                  <option value="Los Angeles International Airport (LAX)">Los Angeles International Airport (LAX)</option>
-                  <option value="Beverly Hills Flagship Showroom">Beverly Hills Flagship Showroom</option>
-                  <option value="Miami International Airport (MIA)">Miami International Airport (MIA)</option>
-                  <option value="JFK International Airport - New York">JFK International Airport - New York</option>
-                  <option value="Private Hotel / Residence Doorstep Delivery">Private Hotel / Residence Doorstep Delivery</option>
+                  <option value="Los Angeles International Airport (LAX)">LOS ANGELES INTERNATIONAL AIRPORT (LAX)</option>
+                  <option value="Beverly Hills Flagship Showroom">BEVERLY HILLS FLAGSHIP SHOWROOM</option>
+                  <option value="Miami International Airport (MIA)">MIAMI INTERNATIONAL AIRPORT (MIA)</option>
+                  <option value="JFK International Airport - New York">JFK INTERNATIONAL AIRPORT - NEW YORK</option>
+                  <option value="Private Hotel / Residence Doorstep Delivery">PRIVATE HOTEL / RESIDENCE DOORSTEP DELIVERY</option>
                 </select>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-gray-300">Pickup Date</label>
+                  <label className="text-xs font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">PICKUP DATE</label>
                   <input
                     type="date"
                     value={pickupDate}
                     onChange={(e) => setPickupDate(e.target.value)}
-                    className="w-full bg-[#111111] border border-white/15 rounded-xl py-3 px-4 text-sm text-white focus:outline-none focus:border-[#00E5FF]"
+                    className="w-full bg-black border border-[#3c3c3c] py-3 px-4 text-xs font-light text-white focus:outline-none focus:border-white"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-gray-300">Return Date</label>
+                  <label className="text-xs font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">RETURN DATE</label>
                   <input
                     type="date"
                     value={returnDate}
                     onChange={(e) => setReturnDate(e.target.value)}
-                    className={`w-full bg-[#111111] border rounded-xl py-3 px-4 text-sm text-white focus:outline-none ${
-                      errors.returnDate ? 'border-red-500' : 'border-white/15 focus:border-[#00E5FF]'
+                    className={`w-full bg-black border py-3 px-4 text-xs font-light text-white focus:outline-none ${
+                      errors.returnDate ? 'border-red-500' : 'border-[#3c3c3c] focus:border-white'
                     }`}
                   />
-                  {errors.returnDate && <p className="text-xs text-red-400">{errors.returnDate}</p>}
+                  {errors.returnDate && <p className="text-xs text-red-400 font-light">{errors.returnDate}</p>}
                 </div>
               </div>
             </div>
 
-            {/* Step 4: Add-On Services */}
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 space-y-4">
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <FaShieldAlt className="text-[#7C4DFF]" /> Step 4: VIP Add-on Packages
+            {/* Step 4: Addons */}
+            <div className="bg-[#1a1a1a] p-6 sm:p-8 border border-[#3c3c3c] space-y-4">
+              <h3 className="text-xl font-bold font-display uppercase tracking-tight text-white flex items-center gap-2">
+                <FaShieldAlt className="text-[#e22718]" /> STEP 4: VIP ADD-ON PACKAGES
               </h3>
 
               <div className="space-y-3">
-                <label className="flex items-center justify-between p-4 rounded-2xl glass-card border border-white/10 cursor-pointer">
+                <label className="flex items-center justify-between p-4 bg-black border border-[#3c3c3c] cursor-pointer">
                   <div className="flex items-center gap-3">
                     <input
                       type="checkbox"
                       checked={addons.insurance}
                       onChange={(e) => setAddons({ ...addons, insurance: e.target.checked })}
-                      className="w-5 h-5 rounded accent-[#00E5FF]"
+                      className="w-4 h-4 rounded-none accent-[#1c69d4]"
                     />
                     <div>
-                      <div className="text-sm font-bold text-white">Full Zero-Deductible Insurance</div>
-                      <div className="text-xs text-gray-400">Complete peace of mind coverage for bodywork & windshield</div>
+                      <div className="text-xs font-bold uppercase tracking-wider text-white">ZERO-DEDUCTIBLE FULL INSURANCE</div>
+                      <div className="text-[11px] text-[#bbbbbb] font-light">Complete peace of mind coverage for bodywork & windshield</div>
                     </div>
                   </div>
-                  <span className="text-sm font-bold text-[#00E5FF]">+$50/day</span>
+                  <span className="text-xs font-bold text-[#1c69d4]">+$50/DAY</span>
                 </label>
 
-                <label className="flex items-center justify-between p-4 rounded-2xl glass-card border border-white/10 cursor-pointer">
+                <label className="flex items-center justify-between p-4 bg-black border border-[#3c3c3c] cursor-pointer">
                   <div className="flex items-center gap-3">
                     <input
                       type="checkbox"
                       checked={addons.chauffeur}
                       onChange={(e) => setAddons({ ...addons, chauffeur: e.target.checked })}
-                      className="w-5 h-5 rounded accent-[#00E5FF]"
+                      className="w-4 h-4 rounded-none accent-[#1c69d4]"
                     />
                     <div>
-                      <div className="text-sm font-bold text-white">Private Uniformed Chauffeur</div>
-                      <div className="text-xs text-gray-400">Dedicated professional executive driver</div>
+                      <div className="text-xs font-bold uppercase tracking-wider text-white">UNIFORMED CHAUFFEUR SERVICE</div>
+                      <div className="text-[11px] text-[#bbbbbb] font-light">Dedicated professional executive driver</div>
                     </div>
                   </div>
-                  <span className="text-sm font-bold text-[#7C4DFF]">+$150/day</span>
+                  <span className="text-xs font-bold text-[#0066b1]">+$150/DAY</span>
                 </label>
 
-                <label className="flex items-center justify-between p-4 rounded-2xl glass-card border border-white/10 cursor-pointer">
+                <label className="flex items-center justify-between p-4 bg-black border border-[#3c3c3c] cursor-pointer">
                   <div className="flex items-center gap-3">
                     <input
                       type="checkbox"
                       checked={addons.unlimitedMileage}
                       onChange={(e) => setAddons({ ...addons, unlimitedMileage: e.target.checked })}
-                      className="w-5 h-5 rounded accent-[#00E5FF]"
+                      className="w-4 h-4 rounded-none accent-[#1c69d4]"
                     />
                     <div>
-                      <div className="text-sm font-bold text-white">Unlimited Mileage Package</div>
-                      <div className="text-xs text-gray-400">Remove 150 miles/day limit for long cross-country tours</div>
+                      <div className="text-xs font-bold uppercase tracking-wider text-white">UNLIMITED MILEAGE PACKAGE</div>
+                      <div className="text-[11px] text-[#bbbbbb] font-light">Remove 150 miles/day limit for long cross-country tours</div>
                     </div>
                   </div>
-                  <span className="text-sm font-bold text-[#00E5FF]">+$75/day</span>
+                  <span className="text-xs font-bold text-[#1c69d4]">+$75/DAY</span>
                 </label>
               </div>
             </div>
 
           </div>
 
-          {/* Price Calculation Summary Right Column */}
+          {/* Right Summary Bar */}
           <div className="lg:col-span-4">
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/15 sticky top-28 space-y-6 shadow-2xl">
+            <div className="bg-[#1a1a1a] p-6 sm:p-8 border border-[#3c3c3c] sticky top-28 space-y-6 shadow-2xl">
               
-              <div className="border-b border-white/10 pb-4">
-                <h3 className="text-lg font-bold text-white">Reservation Summary</h3>
-                <p className="text-xs text-gray-400">Live cost breakdown</p>
+              <div className="border-b border-[#262626] pb-4">
+                <h3 className="text-lg font-bold font-display uppercase tracking-tight text-white">RESERVATION SUMMARY</h3>
+                <p className="text-xs text-[#bbbbbb] font-light">Live rate breakdown</p>
               </div>
 
-              {/* Selected Car Preview */}
               {selectedCar && (
-                <div className="flex items-center gap-4 p-3 rounded-2xl bg-white/5 border border-white/10">
+                <div className="flex items-center gap-4 p-3 bg-black border border-[#262626]">
                   <img
                     src={selectedCar.image}
                     alt={selectedCar.model}
-                    className="w-20 h-14 object-cover rounded-xl border border-white/10"
+                    className="w-20 h-14 object-cover border border-[#3c3c3c]"
                   />
                   <div>
-                    <div className="text-xs text-[#00E5FF] font-bold uppercase">{selectedCar.brand}</div>
-                    <div className="text-sm font-bold text-white">{selectedCar.model}</div>
-                    <div className="text-xs text-gray-400">${selectedCar.pricePerDay} / day</div>
+                    <div className="text-[10px] text-[#1c69d4] font-bold uppercase tracking-wider">{selectedCar.brand}</div>
+                    <div className="text-sm font-extrabold font-display uppercase text-white">{selectedCar.model}</div>
+                    <div className="text-xs text-[#bbbbbb] font-light">${selectedCar.pricePerDay} / DAY</div>
                   </div>
                 </div>
               )}
 
-              {/* Cost Math */}
-              <div className="space-y-3 text-xs text-gray-300 border-b border-white/10 pb-4">
+              <div className="space-y-3 text-xs font-light text-[#bbbbbb] border-b border-[#262626] pb-4">
                 <div className="flex justify-between">
-                  <span>Duration:</span>
-                  <span className="font-bold text-white">{rentalDays} Days</span>
+                  <span>DURATION:</span>
+                  <span className="font-bold text-white">{rentalDays} DAYS</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Base Vehicle Rate:</span>
+                  <span>BASE VEHICLE RATE:</span>
                   <span className="font-bold text-white">${baseCost}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Add-on Services Total:</span>
-                  <span className="font-bold text-[#00E5FF]">${totalAddonCost}</span>
+                  <span>ADD-ONS TOTAL:</span>
+                  <span className="font-bold text-[#1c69d4]">${totalAddonCost}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Estimated Taxes & Fees (8%):</span>
-                  <span className="font-bold text-gray-400">${taxesAndFees}</span>
+                  <span>ESTIMATED TAXES (8%):</span>
+                  <span className="font-bold text-[#7e7e7e]">${taxesAndFees}</span>
                 </div>
               </div>
 
-              {/* Grand Total */}
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-xs text-gray-400 uppercase font-bold">TOTAL PAYABLE</div>
-                  <div className="text-3xl font-black text-white">${grandTotal}</div>
+                  <div className="text-[10px] text-[#7e7e7e] font-bold uppercase tracking-[1.5px]">TOTAL PAYABLE</div>
+                  <div className="text-3xl font-black font-display text-white">${grandTotal}</div>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[11px] font-bold border border-emerald-500/40">
-                  Guaranteed Rate
+                <span className="px-2.5 py-1 bg-emerald-950 text-emerald-400 text-[10px] font-bold uppercase tracking-wider border border-emerald-800">
+                  GUARANTEED RATE
                 </span>
               </div>
 
-              {/* Submit CTA */}
               <button
                 type="submit"
-                className="w-full btn-gradient py-4 rounded-xl font-extrabold text-sm text-black flex items-center justify-center gap-2 shadow-lg shadow-[#00E5FF]/25"
+                className="w-full btn-bmw-filled py-4 text-center justify-center font-bold text-xs uppercase tracking-[1.5px] flex items-center gap-2"
               >
-                <FaCreditCard className="text-sm" />
-                <span>Confirm Reservation</span>
+                <FaCreditCard className="text-xs" />
+                <span>CONFIRM RESERVATION</span>
               </button>
 
-              <div className="text-[11px] text-gray-500 text-center leading-relaxed">
+              <div className="text-[11px] text-[#7e7e7e] font-light text-center leading-relaxed">
                 By clicking Confirm, your reservation will be saved immediately to your booking history. Zero payment required until vehicle handoff.
               </div>
 

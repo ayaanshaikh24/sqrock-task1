@@ -11,12 +11,12 @@ import CTABanner from '../components/home/CTABanner';
 
 export default function HomePage() {
   useEffect(() => {
-    document.title = 'LuxRide | Luxury & Exotic Car Rental';
+    document.title = 'BMW M | LUXRIDE Motorsport Fleet';
     window.scrollTo(0, 0);
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#050505]">
+    <main className="min-h-screen bg-black">
       <HeroSection />
       <IntroSection />
       <FeaturedSection />

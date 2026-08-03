@@ -13,9 +13,7 @@ import {
   FaShieldAlt, 
   FaArrowRight, 
   FaExpand, 
-  FaTimes,
-  FaChevronLeft,
-  FaChevronRight
+  FaTimes
 } from 'react-icons/fa';
 import RatingStars from '../components/common/RatingStars';
 import CarCard from '../components/common/CarCard';
@@ -24,7 +22,7 @@ import { useApp } from '../context/AppContext';
 export default function CarDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { cars, isFavorite, toggleFavorite, toggleCompare, compareList, addToRecentlyViewed, recentlyViewed } = useApp();
+  const { cars, isFavorite, toggleFavorite, toggleCompare, compareList, addToRecentlyViewed } = useApp();
 
   const car = cars.find(c => c.id === id) || cars[0];
 
@@ -33,7 +31,7 @@ export default function CarDetailsPage() {
 
   useEffect(() => {
     if (car) {
-      document.title = `${car.brand} ${car.model} | LuxRide`;
+      document.title = `${car.brand} ${car.model} | BMW M LUXRIDE`;
       window.scrollTo(0, 0);
       addToRecentlyViewed(car.id);
       setActiveImageIndex(0);
@@ -44,130 +42,117 @@ export default function CarDetailsPage() {
 
   const favorited = isFavorite(car.id);
   const isCompared = compareList.includes(car.id);
-
-  // Related cars by category or brand
-  const relatedCars = cars.filter(c => c.id !== car.id && (c.category === car.category || c.brand === car.brand)).slice(0, 3);
-  
-  // Recently viewed objects
-  const recentlyViewedCars = cars.filter(c => c.id !== car.id && recentlyViewed.includes(c.id)).slice(0, 3);
-
   const galleryImages = car.gallery || [car.image];
+  const relatedCars = cars.filter(c => c.id !== car.id && (c.category === car.category || c.brand === car.brand)).slice(0, 3);
 
   return (
-    <main className="min-h-screen bg-[#050505] pt-28 pb-20">
+    <main className="min-h-screen bg-black pt-28 pb-20">
       
       {/* Lightbox Modal */}
       <AnimatePresence>
         {lightboxOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4"
-          >
+          <div className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4">
             <button
               onClick={() => setLightboxOpen(false)}
-              className="absolute top-6 right-6 text-white text-2xl p-3 glass-card rounded-full"
+              className="absolute top-6 right-6 text-white text-2xl p-3 bg-[#1a1a1a] border border-[#3c3c3c]"
             >
               <FaTimes />
             </button>
             <img
               src={galleryImages[activeImageIndex]}
               alt={`${car.brand} ${car.model}`}
-              className="max-w-full max-h-[85vh] object-contain rounded-2xl border border-white/10"
+              className="max-w-full max-h-[85vh] object-contain border border-[#3c3c3c]"
             />
-          </motion.div>
+          </div>
         )}
       </AnimatePresence>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Breadcrumb Navigation */}
-        <div className="flex items-center gap-2 text-xs text-gray-400 mb-6">
-          <Link to="/" className="hover:text-white">Home</Link>
+        {/* Breadcrumbs */}
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#7e7e7e] mb-6">
+          <Link to="/" className="hover:text-white">HOME</Link>
           <span>/</span>
-          <Link to="/cars" className="hover:text-white">Cars</Link>
+          <Link to="/cars" className="hover:text-white">CATALOG</Link>
           <span>/</span>
-          <span className="text-[#00E5FF] font-semibold">{car.brand} {car.model}</span>
+          <span className="text-white">{car.brand} {car.model}</span>
         </div>
 
         {/* Top Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 border-b border-[#262626] pb-6">
           <div>
             <div className="flex items-center gap-3">
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#00E5FF]/20 text-[#00E5FF] border border-[#00E5FF]/30 uppercase">
+              <span className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[1.5px] bg-[#1c69d4] text-white">
                 {car.category}
               </span>
-              <span className={`px-3 py-1 rounded-full text-xs font-bold border ${
-                car.available ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' : 'bg-amber-500/20 text-amber-400 border-amber-500/40'
+              <span className={`px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[1.5px] border ${
+                car.available ? 'bg-emerald-950 text-emerald-400 border-emerald-800' : 'bg-amber-950 text-amber-400 border-amber-800'
               }`}>
-                {car.available ? 'Available' : 'Reserved'}
+                {car.available ? 'AVAILABLE' : 'RESERVED'}
               </span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-2">
-              {car.brand} <span className="text-gradient">{car.model}</span>
+            <h1 className="text-4xl sm:text-6xl font-extrabold font-display text-white tracking-tight uppercase mt-2">
+              {car.brand} <span className="text-[#1c69d4]">{car.model}</span>
             </h1>
-            <p className="text-sm text-gray-400 mt-1">{car.year} Model • {car.engine}</p>
+            <p className="text-xs text-[#bbbbbb] font-light mt-1">{car.year} MODEL YEAR • {car.engine}</p>
           </div>
 
-          {/* Price Header & Action buttons */}
           <div className="flex items-center gap-4">
             <div className="text-right">
-              <div className="text-3xl font-black text-white">${car.pricePerDay}</div>
-              <div className="text-xs text-gray-400">/ day (Taxes included)</div>
+              <div className="text-4xl font-black font-display text-white">${car.pricePerDay}</div>
+              <div className="text-[10px] text-[#7e7e7e] uppercase tracking-wider">/ DAY (TAXES INCLUDED)</div>
             </div>
 
             <button
               onClick={() => toggleFavorite(car.id)}
-              className="p-3.5 rounded-xl glass-card text-white hover:text-rose-500 transition-colors"
+              className="w-11 h-11 bg-[#1a1a1a] border border-[#3c3c3c] flex items-center justify-center text-white hover:border-white"
               title="Save to Wishlist"
             >
-              {favorited ? <FaHeart className="text-rose-500 text-lg" /> : <FaRegHeart className="text-lg" />}
+              {favorited ? <FaHeart className="text-[#e22718] text-base" /> : <FaRegHeart className="text-base text-[#bbbbbb]" />}
             </button>
 
             <button
               onClick={() => toggleCompare(car.id)}
-              className={`p-3.5 rounded-xl transition-all ${
-                isCompared ? 'bg-[#7C4DFF] text-white shadow-glow-purple' : 'glass-card text-gray-300 hover:text-white'
+              className={`w-11 h-11 flex items-center justify-center transition-all ${
+                isCompared ? 'bg-[#1c69d4] text-white' : 'bg-[#1a1a1a] border border-[#3c3c3c] text-[#bbbbbb] hover:text-white'
               }`}
               title="Add to Compare"
             >
-              <FaBalanceScale className="text-lg" />
+              <FaBalanceScale className="text-base" />
             </button>
           </div>
         </div>
 
-        {/* Main Grid: Gallery Left + Specs & Booking Right */}
+        {/* Main Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
           
-          {/* Left Column: Gallery & Description */}
+          {/* Left Gallery & Specs */}
           <div className="lg:col-span-8 space-y-8">
             
-            {/* Gallery Main Container */}
+            {/* Gallery Main */}
             <div className="space-y-4">
-              <div className="relative h-[380px] sm:h-[480px] w-full rounded-3xl overflow-hidden glass-panel border border-white/10 group">
+              <div className="relative h-[380px] sm:h-[480px] w-full bg-black border border-[#3c3c3c] overflow-hidden group">
                 <img
                   src={galleryImages[activeImageIndex]}
                   alt={`${car.brand} ${car.model}`}
-                  className="w-full h-full object-cover transition-transform duration-500"
+                  className="w-full h-full object-cover"
                 />
                 <button
                   onClick={() => setLightboxOpen(true)}
-                  className="absolute bottom-4 right-4 p-3 rounded-xl bg-black/70 backdrop-blur-md text-white hover:bg-black/90 transition-all"
-                  title="Full Screen View"
+                  className="absolute bottom-4 right-4 p-3 bg-black/80 text-white border border-[#3c3c3c] hover:bg-black"
                 >
                   <FaExpand />
                 </button>
               </div>
 
-              {/* Gallery Thumbnails */}
+              {/* Thumbnails */}
               <div className="grid grid-cols-4 gap-4">
                 {galleryImages.map((img, idx) => (
                   <button
                     key={idx}
                     onClick={() => setActiveImageIndex(idx)}
-                    className={`h-24 rounded-2xl overflow-hidden border-2 transition-all ${
-                      activeImageIndex === idx ? 'border-[#00E5FF] scale-105 shadow-glow-cyan' : 'border-white/10 opacity-60 hover:opacity-100'
+                    className={`h-24 overflow-hidden border-2 transition-all ${
+                      activeImageIndex === idx ? 'border-white' : 'border-[#3c3c3c] opacity-60 hover:opacity-100'
                     }`}
                   >
                     <img src={img} alt={`Thumb ${idx}`} className="w-full h-full object-cover" />
@@ -176,47 +161,47 @@ export default function CarDetailsPage() {
               </div>
             </div>
 
-            {/* Performance Specs Grid Cards */}
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 space-y-4">
-              <h3 className="text-xl font-bold text-white mb-4">Engine & Performance Specs</h3>
+            {/* Spec Cell Technical Cards */}
+            <div className="bg-[#1a1a1a] p-6 sm:p-8 border border-[#3c3c3c] space-y-4">
+              <h3 className="text-xl font-bold font-display uppercase tracking-tight text-white mb-4">TELEMETRY & ENGINE SPECIFICATIONS</h3>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div className="glass-card p-4 rounded-2xl border border-white/10 text-center space-y-1">
-                  <FaTachometerAlt className="text-[#00E5FF] text-xl mx-auto" />
-                  <div className="text-lg font-extrabold text-white">{car.horsepower} HP</div>
-                  <div className="text-[11px] text-gray-400 uppercase tracking-wider">Horsepower</div>
+                <div className="spec-cell text-center space-y-1">
+                  <FaTachometerAlt className="text-[#1c69d4] text-xl mx-auto" />
+                  <div className="text-2xl font-extrabold font-display text-white">{car.horsepower} HP</div>
+                  <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">HORSEPOWER</div>
                 </div>
-                <div className="glass-card p-4 rounded-2xl border border-white/10 text-center space-y-1">
-                  <FaTachometerAlt className="text-[#7C4DFF] text-xl mx-auto" />
-                  <div className="text-lg font-extrabold text-white">{car.acceleration}</div>
-                  <div className="text-[11px] text-gray-400 uppercase tracking-wider">0-60 MPH</div>
+                <div className="spec-cell text-center space-y-1">
+                  <FaTachometerAlt className="text-[#e22718] text-xl mx-auto" />
+                  <div className="text-2xl font-extrabold font-display text-white">{car.acceleration}</div>
+                  <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">0-60 MPH</div>
                 </div>
-                <div className="glass-card p-4 rounded-2xl border border-white/10 text-center space-y-1">
-                  <FaGasPump className="text-[#00E5FF] text-xl mx-auto" />
-                  <div className="text-lg font-extrabold text-white">{car.topSpeed} km/h</div>
-                  <div className="text-[11px] text-gray-400 uppercase tracking-wider">Top Speed</div>
+                <div className="spec-cell text-center space-y-1">
+                  <FaGasPump className="text-[#1c69d4] text-xl mx-auto" />
+                  <div className="text-2xl font-extrabold font-display text-white">{car.topSpeed} KM/H</div>
+                  <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">TOP SPEED</div>
                 </div>
-                <div className="glass-card p-4 rounded-2xl border border-white/10 text-center space-y-1">
-                  <FaCogs className="text-[#7C4DFF] text-xl mx-auto" />
-                  <div className="text-lg font-extrabold text-white">{car.seats} Seats</div>
-                  <div className="text-[11px] text-gray-400 uppercase tracking-wider">Capacity</div>
+                <div className="spec-cell text-center space-y-1">
+                  <FaCogs className="text-[#0066b1] text-xl mx-auto" />
+                  <div className="text-2xl font-extrabold font-display text-white">{car.seats} SEATS</div>
+                  <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">CAPACITY</div>
                 </div>
               </div>
             </div>
 
             {/* Description */}
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 space-y-3">
-              <h3 className="text-xl font-bold text-white">Vehicle Description</h3>
-              <p className="text-gray-300 text-sm leading-relaxed">{car.description}</p>
+            <div className="bg-[#1a1a1a] p-6 sm:p-8 border border-[#3c3c3c] space-y-3">
+              <h3 className="text-xl font-bold font-display uppercase tracking-tight text-white">MOTORSPORT DESCRIPTION</h3>
+              <p className="text-[#bbbbbb] text-xs font-light leading-relaxed">{car.description}</p>
             </div>
 
-            {/* Included VIP Features */}
+            {/* Features */}
             {car.features && (
-              <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 space-y-4">
-                <h3 className="text-xl font-bold text-white">Equipped Features & Amenities</h3>
+              <div className="bg-[#1a1a1a] p-6 sm:p-8 border border-[#3c3c3c] space-y-4">
+                <h3 className="text-xl font-bold font-display uppercase tracking-tight text-white">EQUIPPED AMENITIES</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {car.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-center gap-2.5 text-sm text-gray-200">
-                      <FaCheckCircle className="text-[#00E5FF] shrink-0" />
+                    <div key={idx} className="flex items-center gap-2.5 text-xs text-[#bbbbbb] font-light">
+                      <FaCheckCircle className="text-[#1c69d4] shrink-0" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -226,55 +211,53 @@ export default function CarDetailsPage() {
 
           </div>
 
-          {/* Right Column: Instant Booking Card */}
+          {/* Right Instant Booking Bar */}
           <div className="lg:col-span-4">
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/15 shadow-2xl sticky top-28 space-y-6">
-              <div className="border-b border-white/10 pb-4">
-                <div className="text-xs uppercase tracking-widest text-[#00E5FF] font-bold">DAILY RATE</div>
-                <div className="text-4xl font-extrabold text-white mt-1">${car.pricePerDay}</div>
-                <div className="text-xs text-gray-400 mt-1">Includes 150 miles/day + VIP Insurance</div>
+            <div className="bg-[#1a1a1a] p-6 sm:p-8 border border-[#3c3c3c] sticky top-28 space-y-6 shadow-2xl">
+              <div className="border-b border-[#262626] pb-4">
+                <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#1c69d4]">DAILY RATE</div>
+                <div className="text-4xl font-black font-display text-white mt-1">${car.pricePerDay}</div>
+                <div className="text-xs text-[#bbbbbb] font-light mt-1">Includes 150 miles/day + VIP Insurance</div>
               </div>
 
-              {/* Summary Perks */}
-              <div className="space-y-3 text-xs text-gray-300">
+              <div className="space-y-3 text-xs text-[#bbbbbb] font-light">
                 <div className="flex items-center justify-between">
-                  <span>Engine Powertrain:</span>
+                  <span>POWERTRAIN:</span>
                   <span className="font-bold text-white">{car.fuel}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span>Transmission:</span>
+                  <span>TRANSMISSION:</span>
                   <span className="font-bold text-white">{car.transmission}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span>Rating:</span>
+                  <span>MOTORSPORT RATING:</span>
                   <RatingStars rating={car.rating} reviews={car.reviews} />
                 </div>
               </div>
 
-              {/* Book Now Button */}
               <button
                 onClick={() => navigate(`/booking?carId=${car.id}`)}
-                className="w-full btn-gradient py-4 rounded-xl font-extrabold text-sm text-black flex items-center justify-center gap-2 shadow-lg shadow-[#00E5FF]/25"
+                className="w-full btn-bmw-filled py-4 text-center justify-center text-xs font-bold uppercase tracking-[1.5px] flex items-center gap-2"
               >
-                <span>Reserve This Vehicle</span>
-                <FaArrowRight className="text-xs" />
+                <span>RESERVE MODEL NOW</span>
+                <FaArrowRight className="text-[10px]" />
               </button>
 
-              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-xs text-gray-400 space-y-2">
-                <div className="flex items-center gap-2 text-white font-bold">
-                  <FaShieldAlt className="text-[#00E5FF]" /> Zero Paperwork Guarantee
+              <div className="p-4 bg-black border border-[#262626] text-[11px] text-[#bbbbbb] font-light space-y-2">
+                <div className="flex items-center gap-2 text-white font-bold uppercase tracking-wider">
+                  <FaShieldAlt className="text-[#1c69d4]" /> GUARANTEED EXACT MODEL
                 </div>
-                <p>Instant booking confirmation stored directly in your browser. Cancel anytime up to 24h before pickup.</p>
+                <p>Instant digital reservation stored in your browser. Cancel anytime up to 24h before pickup.</p>
               </div>
             </div>
           </div>
 
         </div>
 
-        {/* Related Vehicles Slider / Grid */}
+        {/* Related Vehicles */}
         {relatedCars.length > 0 && (
-          <div className="mt-16 space-y-6 border-t border-white/10 pt-12">
-            <h3 className="text-2xl font-bold text-white">Similar Luxury Vehicles</h3>
+          <div className="mt-16 space-y-6 border-t border-[#262626] pt-12">
+            <h3 className="text-2xl font-bold font-display uppercase tracking-tight text-white">SIMILAR HIGH-PERFORMANCE MODELS</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {relatedCars.map(rCar => (
                 <CarCard key={rCar.id} car={rCar} />
