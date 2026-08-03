@@ -8,9 +8,9 @@ export const AppProvider = ({ children }) => {
   const [favorites, setFavorites] = useState(() => {
     try {
       const saved = localStorage.getItem('luxride_favorites');
-      return saved ? JSON.parse(saved) : ['car-01', 'car-04'];
+      return saved ? JSON.parse(saved) : ['bmw-01', 'bmw-04'];
     } catch {
-      return ['car-01', 'car-04'];
+      return ['bmw-01', 'bmw-04'];
     }
   });
 
@@ -19,10 +19,10 @@ export const AppProvider = ({ children }) => {
       const saved = localStorage.getItem('luxride_bookings');
       return saved ? JSON.parse(saved) : [
         {
-          id: 'LUX-89231-X',
-          carId: 'car-01',
-          carName: 'Porsche 911 GT3 RS',
-          carImage: 'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1200&q=80',
+          id: 'LUX-89231-BM',
+          carId: 'bmw-01',
+          carName: 'BMW M8 Competition Coupe',
+          carImage: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80',
           fullName: 'Alexander Vance',
           email: 'alex.vance@example.com',
           phone: '+1 (555) 019-2834',
@@ -30,8 +30,8 @@ export const AppProvider = ({ children }) => {
           pickupDate: '2026-08-10',
           returnDate: '2026-08-14',
           days: 4,
-          pricePerDay: 1250,
-          totalCost: 5400,
+          pricePerDay: 850,
+          totalCost: 3700,
           status: 'Confirmed',
           createdAt: new Date().toISOString()
         }
@@ -44,7 +44,7 @@ export const AppProvider = ({ children }) => {
   const [recentlyViewed, setRecentlyViewed] = useState(() => {
     try {
       const saved = localStorage.getItem('luxride_recently_viewed');
-      return saved ? JSON.parse(saved) : ['car-01', 'car-02', 'car-05'];
+      return saved ? JSON.parse(saved) : ['bmw-01', 'bmw-02', 'bmw-05'];
     } catch {
       return [];
     }
@@ -80,7 +80,7 @@ export const AppProvider = ({ children }) => {
       const exists = prev.includes(carId);
       const updated = exists ? prev.filter(id => id !== carId) : [...prev, carId];
       showToast(
-        exists ? 'Removed from your Favorites' : 'Added to your Favorites ♥',
+        exists ? 'Removed from your Wishlist' : 'Saved to your Wishlist ♥',
         exists ? 'info' : 'success'
       );
       return updated;
@@ -91,32 +91,32 @@ export const AppProvider = ({ children }) => {
 
   const addBooking = (bookingData) => {
     setBookings(prev => [bookingData, ...prev]);
-    showToast(`Booking #${bookingData.id} confirmed successfully!`, 'success');
+    showToast(`Reservation #${bookingData.id} confirmed successfully!`, 'success');
   };
 
   const cancelBooking = (bookingId) => {
     setBookings(prev => prev.map(b => b.id === bookingId ? { ...b, status: 'Cancelled' } : b));
-    showToast('Booking cancelled', 'warning');
+    showToast('Reservation cancelled', 'warning');
   };
 
   const addToRecentlyViewed = (carId) => {
     setRecentlyViewed(prev => {
       const filtered = prev.filter(id => id !== carId);
-      return [carId, ...filtered].slice(0, 8); // Keep top 8
+      return [carId, ...filtered].slice(0, 8);
     });
   };
 
   const toggleCompare = (carId) => {
     setCompareList(prev => {
       if (prev.includes(carId)) {
-        showToast('Removed car from comparison', 'info');
+        showToast('Removed model from comparison', 'info');
         return prev.filter(id => id !== carId);
       }
       if (prev.length >= 3) {
-        showToast('You can compare up to 3 cars at once', 'warning');
+        showToast('You can compare up to 3 models at once', 'warning');
         return prev;
       }
-      showToast('Added car to side-by-side comparison', 'success');
+      showToast('Added model to side-by-side comparison', 'success');
       return [...prev, carId];
     });
   };
