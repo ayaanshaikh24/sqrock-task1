@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { FaCheckCircle, FaCalendarAlt, FaMapMarkerAlt, FaHistory, FaHome } from 'react-icons/fa';
 import { useApp } from '../context/AppContext';
@@ -13,7 +12,7 @@ export default function BookingSuccessPage() {
   const booking = bookings.find(b => b.id === bookingId) || bookings[0];
 
   useEffect(() => {
-    document.title = 'Reservation Confirmed | BMW M LUXRIDE';
+    document.title = 'Reservation Confirmed | LUXRIDE';
     window.scrollTo(0, 0);
 
     try {
@@ -90,7 +89,7 @@ export default function BookingSuccessPage() {
 
             <div className="pt-3 border-t border-[#262626] flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-[1.5px] text-[#7e7e7e]">TOTAL AMOUNT</span>
-              <span className="text-2xl font-black font-display text-[#1c69d4]">${booking.totalCost}</span>
+              <span className="text-2xl font-black font-display text-[#1c69d4]">₹{booking.totalCost?.toLocaleString('en-IN')}</span>
             </div>
 
           </div>

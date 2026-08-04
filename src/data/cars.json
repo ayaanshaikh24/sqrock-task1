@@ -4,7 +4,7 @@
     "brand": "Maruti Suzuki",
     "model": "Swift ZXi+ (2024 New Gen)",
     "year": 2024,
-    "pricePerDay": 45,
+    "pricePerDay": 2500,
     "image": "/images/car1.webp",
     "gallery": [
       "/images/car1.webp",
@@ -38,7 +38,7 @@
     "brand": "Hindustan Motors",
     "model": "Ambassador Grand Vintage",
     "year": 2012,
-    "pricePerDay": 95,
+    "pricePerDay": 4500,
     "image": "/images/car2.jpg",
     "gallery": [
       "/images/car2.jpg",
@@ -72,7 +72,7 @@
     "brand": "Honda",
     "model": "City 5th Gen Executive",
     "year": 2024,
-    "pricePerDay": 75,
+    "pricePerDay": 3500,
     "image": "/images/car3.avif",
     "gallery": [
       "/images/car3.avif",

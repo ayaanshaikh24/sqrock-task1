@@ -63,7 +63,7 @@ export default function CompareModal({ isOpen, onClose }) {
                           <FaTimes />
                         </button>
                         <div className="font-extrabold text-sm font-display uppercase text-white">{car.brand} {car.model}</div>
-                        <div className="text-lg font-black font-display text-white mt-1">${car.pricePerDay} <span className="text-[10px] text-[#7e7e7e]">/DAY</span></div>
+                        <div className="text-lg font-black font-display text-white mt-1">₹{car.pricePerDay?.toLocaleString('en-IN')} <span className="text-[10px] text-[#7e7e7e]">/DAY</span></div>
                       </div>
                     </th>
                   ))}

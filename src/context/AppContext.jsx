@@ -30,8 +30,8 @@ export const AppProvider = ({ children }) => {
           pickupDate: '2026-08-10',
           returnDate: '2026-08-14',
           days: 4,
-          pricePerDay: 45,
-          totalCost: 230,
+          pricePerDay: 2500,
+          totalCost: 11200,
           status: 'Confirmed',
           createdAt: new Date().toISOString()
         }

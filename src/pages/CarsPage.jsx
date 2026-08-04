@@ -24,7 +24,7 @@ export default function CarsPage() {
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || 'All');
   const [selectedFuel, setSelectedFuel] = useState('All');
   const [onlyAvailable, setOnlyAvailable] = useState(false);
-  const [maxPrice, setMaxPrice] = useState(10000);
+  const [maxPrice, setMaxPrice] = useState(25000);
 
   // Sorting state
   const [sortBy, setSortBy] = useState('rating-high');
@@ -39,7 +39,7 @@ export default function CarsPage() {
   const [compareModalOpen, setCompareModalOpen] = useState(searchParams.get('compare') === 'true');
 
   useEffect(() => {
-    document.title = 'Exotic M Fleet Catalog | LuxRide';
+    document.title = 'Exotic Fleet Catalog | LuxRide';
     window.scrollTo(0, 0);
   }, []);
 
@@ -77,13 +77,13 @@ export default function CarsPage() {
     setSelectedCategory('All');
     setSelectedFuel('All');
     setOnlyAvailable(false);
-    setMaxPrice(10000);
+    setMaxPrice(25000);
     setSortBy('rating-high');
     setSearchParams({});
   };
 
   const hasActiveFilters = 
-    searchTerm || selectedBrand !== 'All' || selectedCategory !== 'All' || selectedFuel !== 'All' || onlyAvailable || maxPrice < 10000;
+    searchTerm || selectedBrand !== 'All' || selectedCategory !== 'All' || selectedFuel !== 'All' || onlyAvailable || maxPrice < 25000;
 
   return (
     <main className="min-h-screen bg-black pt-28 pb-20">
@@ -99,9 +99,9 @@ export default function CarsPage() {
             <div>
               <div className="m-stripe-badge mb-2" />
               <h1 className="text-4xl sm:text-6xl font-extrabold font-display text-white tracking-tight uppercase">
-                EXOTIC <span className="text-[#1c69d4]">M FLEET</span> CATALOG
+                EXOTIC <span className="text-[#1c69d4]">FLEET</span> CATALOG
               </h1>
-              <p className="text-xs text-[#bbbbbb] font-light mt-1">22 High-Performance Supercars & Luxury Executive Vehicles</p>
+              <p className="text-xs text-[#bbbbbb] font-light mt-1">High-Performance Vehicles & Luxury Executive Fleet</p>
             </div>
 
             {compareList.length > 0 && (
@@ -125,7 +125,7 @@ export default function CarsPage() {
               <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7e7e7e] text-xs" />
               <input
                 type="text"
-                placeholder="SEARCH BRAND OR MODEL (E.G. PORSCHE, M8)..."
+                placeholder="SEARCH BRAND OR MODEL (E.G. SWIFT, CITY, AMBASSADOR)..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="w-full bg-black border border-[#3c3c3c] py-3 pl-10 pr-4 text-xs font-light text-white placeholder-[#7e7e7e] focus:outline-none focus:border-white uppercase tracking-wider"
@@ -264,17 +264,17 @@ export default function CarsPage() {
                 </select>
               </div>
 
-              {/* Max Price Range Slider */}
+              {/* Max Price Range Slider in INR */}
               <div className="space-y-2">
                 <div className="flex justify-between items-center text-xs">
                   <label className="font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">MAX RATE / DAY</label>
-                  <span className="font-bold text-white">${maxPrice}</span>
+                  <span className="font-bold text-white">₹{maxPrice?.toLocaleString('en-IN')}</span>
                 </div>
                 <input
                   type="range"
-                  min="500"
-                  max="10000"
-                  step="250"
+                  min="1000"
+                  max="25000"
+                  step="500"
                   value={maxPrice}
                   onChange={(e) => setMaxPrice(Number(e.target.value))}
                   className="w-full accent-[#1c69d4] cursor-pointer"

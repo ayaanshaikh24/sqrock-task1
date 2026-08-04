@@ -8,7 +8,7 @@ export default function BookingHistoryPage() {
   const [filterStatus, setFilterStatus] = useState('All');
 
   useEffect(() => {
-    document.title = 'Reservation History | BMW M LUXRIDE';
+    document.title = 'Reservation History | LUXRIDE';
     window.scrollTo(0, 0);
   }, []);
 
@@ -54,7 +54,7 @@ export default function BookingHistoryPage() {
             </div>
             <h2 className="text-2xl font-bold font-display uppercase text-white">NO RESERVATIONS FOUND</h2>
             <p className="text-xs font-light text-[#bbbbbb] leading-relaxed">
-              You haven't made any supercar reservations under this status yet.
+              You haven't made any vehicle reservations under this status yet.
             </p>
             <Link to="/cars" className="btn-bmw-filled text-xs">
               <span>EXPLORE FLEET</span>
@@ -105,7 +105,7 @@ export default function BookingHistoryPage() {
                 <div className="flex items-center justify-between lg:justify-end gap-6 pt-4 lg:pt-0 border-t lg:border-t-0 border-[#262626]">
                   <div className="text-left lg:text-right">
                     <div className="text-[10px] text-[#7e7e7e] font-bold uppercase tracking-[1.5px]">TOTAL PAID</div>
-                    <div className="text-3xl font-black font-display text-white">${b.totalCost}</div>
+                    <div className="text-3xl font-black font-display text-white">₹{b.totalCost?.toLocaleString('en-IN')}</div>
                   </div>
 
                   {b.status === 'Confirmed' && (

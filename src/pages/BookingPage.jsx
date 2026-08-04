@@ -25,17 +25,17 @@ export default function BookingPage() {
   const [pickupDate, setPickupDate] = useState('2026-08-10');
   const [returnDate, setReturnDate] = useState('2026-08-14');
   
-  // Addons State
+  // Addons State in INR
   const [addons, setAddons] = useState({
-    insurance: true, // $50/day
-    chauffeur: false, // $150/day
-    unlimitedMileage: false, // $75/day
+    insurance: true, // ₹500/day
+    chauffeur: false, // ₹1500/day
+    unlimitedMileage: false, // ₹750/day
   });
 
   const [errors, setErrors] = useState({});
 
   useEffect(() => {
-    document.title = 'Reserve Vehicle | BMW M LUXRIDE';
+    document.title = 'Reserve Vehicle | LUXRIDE';
     window.scrollTo(0, 0);
   }, []);
 
@@ -53,9 +53,9 @@ export default function BookingPage() {
   const baseCost = selectedCar ? selectedCar.pricePerDay * rentalDays : 0;
   
   let addonCostPerDay = 0;
-  if (addons.insurance) addonCostPerDay += 50;
-  if (addons.chauffeur) addonCostPerDay += 150;
-  if (addons.unlimitedMileage) addonCostPerDay += 75;
+  if (addons.insurance) addonCostPerDay += 500;
+  if (addons.chauffeur) addonCostPerDay += 1500;
+  if (addons.unlimitedMileage) addonCostPerDay += 750;
 
   const totalAddonCost = addonCostPerDay * rentalDays;
   const taxesAndFees = Math.round(baseCost * 0.08);
@@ -78,13 +78,13 @@ export default function BookingPage() {
       return;
     }
 
-    const bookingId = `LUX-${Math.floor(10000 + Math.random() * 90000)}-${selectedCar.brand.slice(0,2).toUpperCase()}`;
+    const bookingId = `LUX-${Math.floor(10000 + Math.random() * 90000)}-${selectedCar?.brand ? selectedCar.brand.slice(0,2).toUpperCase() : 'EX'}`;
 
     const bookingObject = {
       id: bookingId,
-      carId: selectedCar.id,
-      carName: `${selectedCar.brand} ${selectedCar.model}`,
-      carImage: selectedCar.image,
+      carId: selectedCar?.id || 'car-01',
+      carName: selectedCar ? `${selectedCar.brand} ${selectedCar.model}` : 'Exotic Model',
+      carImage: selectedCar?.image || '/images/car1.webp',
       fullName,
       email,
       phone,
@@ -92,7 +92,7 @@ export default function BookingPage() {
       pickupDate,
       returnDate,
       days: rentalDays,
-      pricePerDay: selectedCar.pricePerDay,
+      pricePerDay: selectedCar?.pricePerDay || 2500,
       totalCost: grandTotal,
       status: 'Confirmed',
       createdAt: new Date().toISOString()
@@ -137,7 +137,7 @@ export default function BookingPage() {
                 >
                   {cars.map(c => (
                     <option key={c.id} value={c.id}>
-                      {c.brand} {c.model} (${c.pricePerDay}/DAY - {c.category.toUpperCase()})
+                      {c.brand} {c.model} (₹{c.pricePerDay?.toLocaleString('en-IN')}/DAY - {c.category.toUpperCase()})
                     </option>
                   ))}
                 </select>
@@ -183,7 +183,7 @@ export default function BookingPage() {
                   <label className="text-xs font-bold uppercase tracking-[1.5px] text-[#bbbbbb]">PHONE NUMBER *</label>
                   <input
                     type="tel"
-                    placeholder="+1 (555) 019-2834"
+                    placeholder="+91 98765 43210"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className={`w-full bg-black border py-3 px-4 text-xs font-light text-white focus:outline-none ${
@@ -208,10 +208,10 @@ export default function BookingPage() {
                   onChange={(e) => setPickupLocation(e.target.value)}
                   className="w-full bg-black border border-[#3c3c3c] py-3 px-4 text-xs font-light text-white uppercase focus:outline-none focus:border-white"
                 >
-                  <option value="Los Angeles International Airport (LAX)">LOS ANGELES INTERNATIONAL AIRPORT (LAX)</option>
-                  <option value="Beverly Hills Flagship Showroom">BEVERLY HILLS FLAGSHIP SHOWROOM</option>
-                  <option value="Miami International Airport (MIA)">MIAMI INTERNATIONAL AIRPORT (MIA)</option>
-                  <option value="JFK International Airport - New York">JFK INTERNATIONAL AIRPORT - NEW YORK</option>
+                  <option value="Chhatrapati Shivaji Maharaj International Airport (BOM) - Mumbai">CHHATRAPATI SHIVAJI INTERNATIONAL AIRPORT (BOM) - MUMBAI</option>
+                  <option value="Indira Gandhi International Airport (DEL) - New Delhi">INDIRA GANDHI INTERNATIONAL AIRPORT (DEL) - NEW DELHI</option>
+                  <option value="Kempegowda International Airport (BLR) - Bengaluru">KEMPEGOWDA INTERNATIONAL AIRPORT (BLR) - BENGALURU</option>
+                  <option value="Cochin International Airport (COK) - Kerala">COCHIN INTERNATIONAL AIRPORT (COK) - KERALA</option>
                   <option value="Private Hotel / Residence Doorstep Delivery">PRIVATE HOTEL / RESIDENCE DOORSTEP DELIVERY</option>
                 </select>
               </div>
@@ -262,7 +262,7 @@ export default function BookingPage() {
                       <div className="text-[11px] text-[#bbbbbb] font-light">Complete peace of mind coverage for bodywork & windshield</div>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-[#1c69d4]">+$50/DAY</span>
+                  <span className="text-xs font-bold text-[#1c69d4]">+₹500/DAY</span>
                 </label>
 
                 <label className="flex items-center justify-between p-4 bg-black border border-[#3c3c3c] cursor-pointer">
@@ -278,7 +278,7 @@ export default function BookingPage() {
                       <div className="text-[11px] text-[#bbbbbb] font-light">Dedicated professional executive driver</div>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-[#0066b1]">+$150/DAY</span>
+                  <span className="text-xs font-bold text-[#0066b1]">+₹1,500/DAY</span>
                 </label>
 
                 <label className="flex items-center justify-between p-4 bg-black border border-[#3c3c3c] cursor-pointer">
@@ -291,10 +291,10 @@ export default function BookingPage() {
                     />
                     <div>
                       <div className="text-xs font-bold uppercase tracking-wider text-white">UNLIMITED MILEAGE PACKAGE</div>
-                      <div className="text-[11px] text-[#bbbbbb] font-light">Remove 150 miles/day limit for long cross-country tours</div>
+                      <div className="text-[11px] text-[#bbbbbb] font-light">Remove daily distance limits for long cross-country tours</div>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-[#1c69d4]">+$75/DAY</span>
+                  <span className="text-xs font-bold text-[#1c69d4]">+₹750/DAY</span>
                 </label>
               </div>
             </div>
@@ -320,7 +320,7 @@ export default function BookingPage() {
                   <div>
                     <div className="text-[10px] text-[#1c69d4] font-bold uppercase tracking-wider">{selectedCar.brand}</div>
                     <div className="text-sm font-extrabold font-display uppercase text-white">{selectedCar.model}</div>
-                    <div className="text-xs text-[#bbbbbb] font-light">${selectedCar.pricePerDay} / DAY</div>
+                    <div className="text-xs text-[#bbbbbb] font-light">₹{selectedCar.pricePerDay?.toLocaleString('en-IN')} / DAY</div>
                   </div>
                 </div>
               )}
@@ -332,22 +332,22 @@ export default function BookingPage() {
                 </div>
                 <div className="flex justify-between">
                   <span>BASE VEHICLE RATE:</span>
-                  <span className="font-bold text-white">${baseCost}</span>
+                  <span className="font-bold text-white">₹{baseCost?.toLocaleString('en-IN')}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>ADD-ONS TOTAL:</span>
-                  <span className="font-bold text-[#1c69d4]">${totalAddonCost}</span>
+                  <span className="font-bold text-[#1c69d4]">₹{totalAddonCost?.toLocaleString('en-IN')}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>ESTIMATED TAXES (8%):</span>
-                  <span className="font-bold text-[#7e7e7e]">${taxesAndFees}</span>
+                  <span className="font-bold text-[#7e7e7e]">₹{taxesAndFees?.toLocaleString('en-IN')}</span>
                 </div>
               </div>
 
               <div className="flex items-center justify-between">
                 <div>
                   <div className="text-[10px] text-[#7e7e7e] font-bold uppercase tracking-[1.5px]">TOTAL PAYABLE</div>
-                  <div className="text-3xl font-black font-display text-white">${grandTotal}</div>
+                  <div className="text-3xl font-black font-display text-white">₹{grandTotal?.toLocaleString('en-IN')}</div>
                 </div>
                 <span className="px-2.5 py-1 bg-emerald-950 text-emerald-400 text-[10px] font-bold uppercase tracking-wider border border-emerald-800">
                   GUARANTEED RATE

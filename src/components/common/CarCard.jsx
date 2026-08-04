@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { 
   FaGasPump, 
   FaCogs, 
@@ -105,7 +104,7 @@ export default function CarCard({ car }) {
               </h3>
             </div>
             <div className="text-right shrink-0">
-              <span className="text-2xl font-black font-display text-white">${car.pricePerDay}</span>
+              <span className="text-2xl font-black font-display text-white">₹{car.pricePerDay?.toLocaleString('en-IN')}</span>
               <span className="text-[10px] text-[#7e7e7e] block uppercase tracking-wider -mt-1">/ DAY</span>
             </div>
           </div>

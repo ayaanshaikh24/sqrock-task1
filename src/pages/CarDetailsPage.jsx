@@ -31,7 +31,7 @@ export default function CarDetailsPage() {
 
   useEffect(() => {
     if (car) {
-      document.title = `${car.brand} ${car.model} | BMW M LUXRIDE`;
+      document.title = `${car.brand} ${car.model} | LUXRIDE`;
       window.scrollTo(0, 0);
       addToRecentlyViewed(car.id);
       setActiveImageIndex(0);
@@ -114,7 +114,7 @@ export default function CarDetailsPage() {
 
           <div className="flex items-center gap-4">
             <div className="text-right">
-              <div className="text-4xl font-black font-display text-white">${car.pricePerDay}</div>
+              <div className="text-4xl font-black font-display text-white">₹{car.pricePerDay?.toLocaleString('en-IN')}</div>
               <div className="text-[10px] text-[#7e7e7e] uppercase tracking-wider">/ DAY (TAXES INCLUDED)</div>
             </div>
 
@@ -231,7 +231,7 @@ export default function CarDetailsPage() {
             <div className="bg-[#1a1a1a] p-6 sm:p-8 border border-[#3c3c3c] sticky top-28 space-y-6 shadow-2xl">
               <div className="border-b border-[#262626] pb-4">
                 <div className="text-[10px] font-bold uppercase tracking-[1.5px] text-[#1c69d4]">DAILY RATE</div>
-                <div className="text-4xl font-black font-display text-white mt-1">${car.pricePerDay}</div>
+                <div className="text-4xl font-black font-display text-white mt-1">₹{car.pricePerDay?.toLocaleString('en-IN')}</div>
                 <div className="text-xs text-[#bbbbbb] font-light mt-1">Includes 150 miles/day + VIP Insurance</div>
               </div>
 
