@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import { 
   FaTachometerAlt, 
   FaGasPump, 
@@ -38,7 +38,22 @@ export default function CarDetailsPage() {
     }
   }, [id, car]);
 
-  if (!car) return null;
+  if (!car) {
+    return (
+      <main className="min-h-screen bg-black pt-28 pb-20 flex items-center justify-center p-4">
+        <div className="bg-[#1a1a1a] p-12 border border-[#3c3c3c] text-center space-y-4 max-w-lg w-full">
+          <div className="text-5xl text-[#7e7e7e]">🏎️</div>
+          <h2 className="text-2xl font-bold font-display uppercase text-white">NO VEHICLES AVAILABLE</h2>
+          <p className="text-xs font-light text-[#bbbbbb] leading-relaxed">
+            The exotic fleet is currently empty or the selected vehicle is no longer listed in the garage catalog.
+          </p>
+          <Link to="/cars" className="btn-bmw-filled text-xs">
+            <span>RETURN TO CATALOG</span>
+          </Link>
+        </div>
+      </main>
+    );
+  }
 
   const favorited = isFavorite(car.id);
   const isCompared = compareList.includes(car.id);
