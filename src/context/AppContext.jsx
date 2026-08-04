@@ -8,9 +8,9 @@ export const AppProvider = ({ children }) => {
   const [favorites, setFavorites] = useState(() => {
     try {
       const saved = localStorage.getItem('luxride_favorites');
-      return saved ? JSON.parse(saved) : ['bmw-01', 'bmw-04'];
+      return saved ? JSON.parse(saved) : ['car-01', 'car-03'];
     } catch {
-      return ['bmw-01', 'bmw-04'];
+      return ['car-01', 'car-03'];
     }
   });
 
@@ -19,10 +19,10 @@ export const AppProvider = ({ children }) => {
       const saved = localStorage.getItem('luxride_bookings');
       return saved ? JSON.parse(saved) : [
         {
-          id: 'LUX-89231-BM',
-          carId: 'bmw-01',
-          carName: 'BMW M8 Competition Coupe',
-          carImage: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80',
+          id: 'LUX-89231-SZ',
+          carId: 'car-01',
+          carName: 'Maruti Suzuki Swift ZXi+ (2024 New Gen)',
+          carImage: '/images/car1.webp',
           fullName: 'Alexander Vance',
           email: 'alex.vance@example.com',
           phone: '+1 (555) 019-2834',
@@ -30,8 +30,8 @@ export const AppProvider = ({ children }) => {
           pickupDate: '2026-08-10',
           returnDate: '2026-08-14',
           days: 4,
-          pricePerDay: 850,
-          totalCost: 3700,
+          pricePerDay: 45,
+          totalCost: 230,
           status: 'Confirmed',
           createdAt: new Date().toISOString()
         }
@@ -44,7 +44,7 @@ export const AppProvider = ({ children }) => {
   const [recentlyViewed, setRecentlyViewed] = useState(() => {
     try {
       const saved = localStorage.getItem('luxride_recently_viewed');
-      return saved ? JSON.parse(saved) : ['bmw-01', 'bmw-02', 'bmw-05'];
+      return saved ? JSON.parse(saved) : ['car-01', 'car-02', 'car-03'];
     } catch {
       return [];
     }

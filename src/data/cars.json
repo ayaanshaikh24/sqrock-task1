@@ -1,1 +1,104 @@
-[]
+[
+  {
+    "id": "car-01",
+    "brand": "Maruti Suzuki",
+    "model": "Swift ZXi+ (2024 New Gen)",
+    "year": 2024,
+    "pricePerDay": 45,
+    "image": "/images/car1.webp",
+    "gallery": [
+      "/images/car1.webp",
+      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "fuel": "Petrol (Z12E Engine)",
+    "transmission": "5-Speed AMT Automatic",
+    "horsepower": 80,
+    "topSpeed": 165,
+    "acceleration": "11.9s (0-60 mph)",
+    "engine": "1.2L 3-Cylinder Z-Series Dualjet",
+    "category": "Sports",
+    "description": "The all-new 4th Generation Suzuki Swift in striking Lustre Blue with contrast black roof. Features LED projector headlamps, 9-inch SmartPlay Pro+ touchscreen, 6 airbags, and nimble city maneuvering.",
+    "rating": 4.85,
+    "reviews": 64,
+    "seats": 5,
+    "available": true,
+    "features": [
+      "9-inch SmartPlay Pro+ Touchscreen",
+      "LED Projector Headlamps with DRLs",
+      "6 Airbags Standard Safety",
+      "Automatic Climate Control",
+      "Wireless Apple CarPlay & Android Auto",
+      "Rear View Parking Camera"
+    ]
+  },
+  {
+    "id": "car-02",
+    "brand": "Hindustan Motors",
+    "model": "Ambassador Grand Vintage",
+    "year": 2012,
+    "pricePerDay": 95,
+    "image": "/images/car2.jpg",
+    "gallery": [
+      "/images/car2.jpg",
+      "https://images.unsplash.com/photo-1631295868223-63265b40d9e4?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "fuel": "Diesel (2.0L DSZ)",
+    "transmission": "5-Speed Manual Transmission",
+    "horsepower": 75,
+    "topSpeed": 140,
+    "acceleration": "14.5s (0-60 mph)",
+    "engine": "2.0L Isuzu Diesel Engine",
+    "category": "Luxury",
+    "description": "The undisputed King of Indian Roads in pristine Classic White. Features ultra-plush sofa-cushion rear seating, majestic front chrome grille, VIP flag mounts, and unmatched nostalgic road presence.",
+    "rating": 4.95,
+    "reviews": 88,
+    "seats": 5,
+    "available": true,
+    "features": [
+      "Ultra-Plush Sofa Rear Seating",
+      "Classic Vintage Chrome Grille",
+      "VIP Ambassador Flag Mounts",
+      "Power Steering & Rear AC Vents",
+      "Woodgrain Dashboard Trim",
+      "Retro Heritage Sound System"
+    ]
+  },
+  {
+    "id": "car-03",
+    "brand": "Honda",
+    "model": "City 5th Gen Executive",
+    "year": 2024,
+    "pricePerDay": 75,
+    "image": "/images/car3.avif",
+    "gallery": [
+      "/images/car3.avif",
+      "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1571127236794-81c0bbfe1ce3?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "fuel": "Petrol (1.5L i-VTEC)",
+    "transmission": "7-Speed CVT Automatic with Paddle Shifters",
+    "horsepower": 121,
+    "topSpeed": 195,
+    "acceleration": "9.8s (0-60 mph)",
+    "engine": "1.5L DOHC i-VTEC Engine",
+    "category": "Luxury",
+    "description": "The gold-standard executive sedan in deep Obsidian Blue. Equipped with Honda SENSING ADAS suite, 9-array LED Jewel Eye headlamps, electric sunroof, and LaneWatch blindspot camera.",
+    "rating": 4.90,
+    "reviews": 52,
+    "seats": 5,
+    "available": true,
+    "features": [
+      "Honda SENSING ADAS Suite",
+      "9-Array LED Jewel Eye Headlamps",
+      "Electric One-Touch Sunroof",
+      "LaneWatch Blindspot Camera",
+      "Perforated Leatherette Upholstery",
+      "8-inch Advanced Touchscreen with Wireless CarPlay"
+    ]
+  }
+]
