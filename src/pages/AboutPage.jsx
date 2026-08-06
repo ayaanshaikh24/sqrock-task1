@@ -3,7 +3,7 @@ import { FaGem, FaTrophy, FaRocket, FaGlobe, FaShieldAlt } from 'react-icons/fa'
 
 export default function AboutPage() {
   useEffect(() => {
-    document.title = 'About M Motorsport | LuxRide';
+    document.title = 'About | LuxRide';
     window.scrollTo(0, 0);
   }, []);
 

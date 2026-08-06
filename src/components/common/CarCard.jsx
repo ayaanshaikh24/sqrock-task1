@@ -5,8 +5,6 @@ import {
   FaCogs, 
   FaUserFriends, 
   FaTachometerAlt, 
-  FaHeart, 
-  FaRegHeart,
   FaBalanceScale,
   FaArrowRight
 } from 'react-icons/fa';
@@ -15,9 +13,8 @@ import { useApp } from '../../context/AppContext';
 
 export default function CarCard({ car }) {
   const navigate = useNavigate();
-  const { isFavorite, toggleFavorite, compareList, toggleCompare } = useApp();
+  const { compareList, toggleCompare } = useApp();
 
-  const favorited = isFavorite(car.id);
   const isCompared = compareList.includes(car.id);
 
   return (
@@ -65,21 +62,6 @@ export default function CarCard({ car }) {
             title={isCompared ? 'Remove from Compare' : 'Add to Compare'}
           >
             <FaBalanceScale className="text-xs" />
-          </button>
-
-          <button
-            onClick={(e) => {
-              e.preventDefault();
-              toggleFavorite(car.id);
-            }}
-            className="w-9 h-9 rounded-full bg-black/70 text-white hover:bg-black flex items-center justify-center transition-all"
-            title={favorited ? 'Remove from Wishlist' : 'Save to Wishlist'}
-          >
-            {favorited ? (
-              <FaHeart className="text-xs text-[#e22718]" />
-            ) : (
-              <FaRegHeart className="text-xs text-[#bbbbbb] hover:text-white" />
-            )}
           </button>
         </div>
 

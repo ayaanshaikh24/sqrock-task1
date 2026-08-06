@@ -18,15 +18,7 @@ export default function HeroSection() {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-28 pb-20 bg-black overflow-hidden">
-      {/* Edge-to-Edge Full-Bleed Photography */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=2400&q=90"
-          alt="BMW M High Performance Track Photography"
-          className="w-full h-full object-cover object-center opacity-45 scale-105 filter brightness-90 saturate-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/80" />
-      </div>
+
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

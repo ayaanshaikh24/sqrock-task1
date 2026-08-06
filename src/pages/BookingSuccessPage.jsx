@@ -96,8 +96,8 @@ export default function BookingSuccessPage() {
 
           {/* Actions */}
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <Link to="/history" className="btn-bmw-filled text-xs">
-              <FaHistory className="text-xs" /> VIEW MY RESERVATIONS
+            <Link to="/cars" className="btn-bmw-filled text-xs">
+              EXPLORE FLEET
             </Link>
 
             <Link to="/" className="btn-bmw text-xs">

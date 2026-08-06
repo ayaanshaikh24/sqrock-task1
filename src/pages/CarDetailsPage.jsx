@@ -6,8 +6,6 @@ import {
   FaGasPump, 
   FaCogs, 
   FaUserFriends, 
-  FaHeart, 
-  FaRegHeart, 
   FaCheckCircle, 
   FaBalanceScale, 
   FaShieldAlt, 
@@ -22,7 +20,7 @@ import { useApp } from '../context/AppContext';
 export default function CarDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { cars, isFavorite, toggleFavorite, toggleCompare, compareList, addToRecentlyViewed } = useApp();
+  const { cars, toggleCompare, compareList } = useApp();
 
   const car = cars.find(c => c.id === id) || cars[0];
 
@@ -33,7 +31,6 @@ export default function CarDetailsPage() {
     if (car) {
       document.title = `${car.brand} ${car.model} | LUXRIDE`;
       window.scrollTo(0, 0);
-      addToRecentlyViewed(car.id);
       setActiveImageIndex(0);
     }
   }, [id, car]);
@@ -55,7 +52,6 @@ export default function CarDetailsPage() {
     );
   }
 
-  const favorited = isFavorite(car.id);
   const isCompared = compareList.includes(car.id);
   const galleryImages = car.gallery || [car.image];
   const relatedCars = cars.filter(c => c.id !== car.id && (c.category === car.category || c.brand === car.brand)).slice(0, 3);
@@ -117,14 +113,6 @@ export default function CarDetailsPage() {
               <div className="text-4xl font-black font-display text-white">₹{car.pricePerDay?.toLocaleString('en-IN')}</div>
               <div className="text-[10px] text-[#7e7e7e] uppercase tracking-wider">/ DAY (TAXES INCLUDED)</div>
             </div>
-
-            <button
-              onClick={() => toggleFavorite(car.id)}
-              className="w-11 h-11 bg-[#1a1a1a] border border-[#3c3c3c] flex items-center justify-center text-white hover:border-white"
-              title="Save to Wishlist"
-            >
-              {favorited ? <FaHeart className="text-[#e22718] text-base" /> : <FaRegHeart className="text-base text-[#bbbbbb]" />}
-            </button>
 
             <button
               onClick={() => toggleCompare(car.id)}

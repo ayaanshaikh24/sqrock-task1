@@ -2,8 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  FaHeart, 
-  FaHistory, 
   FaBars, 
   FaTimes, 
   FaBalanceScale,
@@ -16,7 +14,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const { favorites, bookings, compareList } = useApp();
+  const { compareList } = useApp();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -33,7 +31,7 @@ export default function Navbar() {
   const navLinks = [
     { name: 'HOME', path: '/' },
     { name: 'EXOTIC FLEET', path: '/cars' },
-    { name: 'ABOUT M', path: '/about' },
+    { name: 'ABOUT', path: '/about' },
     { name: 'CONTACT', path: '/contact' },
   ];
 
@@ -104,32 +102,6 @@ export default function Navbar() {
                 </button>
               )}
 
-              <Link
-                to="/favorites"
-                className="relative w-10 h-10 rounded-full bg-[#1a1a1a] border border-[#3c3c3c] flex items-center justify-center text-[#bbbbbb] hover:text-white hover:border-white transition-all"
-                title="Wishlist"
-              >
-                <FaHeart className={`text-xs ${favorites.length > 0 ? 'text-[#e22718]' : ''}`} />
-                {favorites.length > 0 && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#e22718] text-[9px] font-bold text-white flex items-center justify-center">
-                    {favorites.length}
-                  </span>
-                )}
-              </Link>
-
-              <Link
-                to="/history"
-                className="relative w-10 h-10 rounded-full bg-[#1a1a1a] border border-[#3c3c3c] flex items-center justify-center text-[#bbbbbb] hover:text-white hover:border-white transition-all"
-                title="Reservations"
-              >
-                <FaHistory className="text-xs" />
-                {bookings.length > 0 && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#0066b1] text-[9px] font-bold text-white flex items-center justify-center">
-                    {bookings.length}
-                  </span>
-                )}
-              </Link>
-
               <Link to="/booking" className="btn-bmw">
                 <span>BOOK VEHICLE</span>
                 <FaArrowRight className="text-[10px]" />
@@ -138,9 +110,6 @@ export default function Navbar() {
 
             {/* Mobile Hamburger */}
             <div className="flex md:hidden items-center gap-3">
-              <Link to="/favorites" className="p-2 text-[#bbbbbb] hover:text-white">
-                <FaHeart className={`text-base ${favorites.length > 0 ? 'text-[#e22718]' : ''}`} />
-              </Link>
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
                 className="w-10 h-10 rounded-full bg-[#1a1a1a] border border-[#3c3c3c] flex items-center justify-center text-white"
@@ -178,14 +147,6 @@ export default function Navbar() {
               ))}
 
               <div className="pt-4 flex flex-col gap-3">
-                <Link to="/favorites" className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#bbbbbb] py-2">
-                  <span>WISHLIST</span>
-                  <span className="px-2 py-0.5 bg-[#e22718] text-white text-[10px]">{favorites.length}</span>
-                </Link>
-                <Link to="/history" className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#bbbbbb] py-2">
-                  <span>RESERVATIONS</span>
-                  <span className="px-2 py-0.5 bg-[#0066b1] text-white text-[10px]">{bookings.length}</span>
-                </Link>
                 <Link to="/booking" className="btn-bmw-filled text-center mt-2">
                   BOOK VEHICLE NOW
                 </Link>

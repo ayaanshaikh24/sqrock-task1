@@ -80,13 +80,10 @@ export default function Footer() {
                 <Link to="/cars" className="hover:text-white transition-colors">EXOTIC FLEET</Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-white transition-colors">ABOUT LUXRIDE M</Link>
+                <Link to="/about" className="hover:text-white transition-colors">ABOUT LUXRIDE</Link>
               </li>
               <li>
                 <Link to="/contact" className="hover:text-white transition-colors">VIP CONCIERGE</Link>
-              </li>
-              <li>
-                <Link to="/history" className="hover:text-white transition-colors">MY RESERVATIONS</Link>
               </li>
             </ul>
           </div>

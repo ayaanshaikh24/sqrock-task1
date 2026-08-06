@@ -10,8 +10,6 @@ import CarsPage from './pages/CarsPage';
 import CarDetailsPage from './pages/CarDetailsPage';
 import BookingPage from './pages/BookingPage';
 import BookingSuccessPage from './pages/BookingSuccessPage';
-import FavoritesPage from './pages/FavoritesPage';
-import BookingHistoryPage from './pages/BookingHistoryPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -19,7 +17,7 @@ import NotFoundPage from './pages/NotFoundPage';
 function Layout() {
   const location = useLocation();
   const is404 = location.pathname !== '/' && 
-    !['/cars', '/booking', '/booking-success', '/favorites', '/history', '/about', '/contact'].some(p => location.pathname.startsWith(p));
+    !['/cars', '/booking', '/booking-success', '/about', '/contact'].some(p => location.pathname.startsWith(p));
 
   return (
     <div className="flex flex-col min-h-screen bg-[#050505] text-white">
@@ -31,8 +29,6 @@ function Layout() {
           <Route path="/cars/:id" element={<CarDetailsPage />} />
           <Route path="/booking" element={<BookingPage />} />
           <Route path="/booking-success" element={<BookingSuccessPage />} />
-          <Route path="/favorites" element={<FavoritesPage />} />
-          <Route path="/history" element={<BookingHistoryPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<NotFoundPage />} />
