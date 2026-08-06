@@ -21,7 +21,7 @@ export default function BookingPage() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [pickupLocation, setPickupLocation] = useState('Los Angeles International Airport (LAX)');
+  const [pickupLocation, setPickupLocation] = useState('LuxRide Garage - Byculla, Mumbai');
   const [pickupDate, setPickupDate] = useState('2026-08-10');
   const [returnDate, setReturnDate] = useState('2026-08-14');
   
@@ -208,6 +208,7 @@ export default function BookingPage() {
                   onChange={(e) => setPickupLocation(e.target.value)}
                   className="w-full bg-black border border-[#3c3c3c] py-3 px-4 text-xs font-light text-white uppercase focus:outline-none focus:border-white"
                 >
+                  <option value="LuxRide Garage - Byculla, Mumbai">LUXRIDE GARAGE - BYCULLA, MUMBAI</option>
                   <option value="Chhatrapati Shivaji Maharaj International Airport (BOM) - Mumbai">CHHATRAPATI SHIVAJI INTERNATIONAL AIRPORT (BOM) - MUMBAI</option>
                   <option value="Indira Gandhi International Airport (DEL) - New Delhi">INDIRA GANDHI INTERNATIONAL AIRPORT (DEL) - NEW DELHI</option>
                   <option value="Kempegowda International Airport (BLR) - Bengaluru">KEMPEGOWDA INTERNATIONAL AIRPORT (BLR) - BENGALURU</option>

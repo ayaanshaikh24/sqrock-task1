@@ -72,8 +72,8 @@ export default function ContactPage() {
                     <FaMapMarkerAlt />
                   </div>
                   <div>
-                    <span className="text-[10px] text-[#7e7e7e] block font-bold uppercase tracking-[1.5px]">GLOBAL HQ</span>
-                    <span className="font-bold text-white text-sm uppercase">9601 Wilshire Blvd, Beverly Hills, CA 90210</span>
+                    <span className="text-[10px] text-[#7e7e7e] block font-bold uppercase tracking-[1.5px]">HEAD OFFICE & GARAGE</span>
+                    <span className="font-bold text-white text-sm uppercase">Byculla, Mumbai, Maharashtra 400027, India</span>
                   </div>
                 </div>
 
@@ -185,8 +185,8 @@ export default function ContactPage() {
         {/* Map Embed Container */}
         <div className="bg-[#1a1a1a] p-2 border border-[#3c3c3c] h-96">
           <iframe
-            title="LuxRide Beverly Hills HQ Location"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26442.22228833917!2d-118.41160359858348!3d34.06965005856987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bc04d6d147ab%3A0xd6c7c379fd081ed1!2sBeverly%20Hills%2C%20CA!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+            title="LuxRide Byculla Mumbai HQ Location"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15093.078342416738!2d72.8248744!3d18.9744439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7ce47a11ebef1%3A0x6b86cf8aa179be34!2sByculla%2C%20Mumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
             width="100%"
             height="100%"
             style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg)' }}
