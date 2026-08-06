@@ -51,34 +51,24 @@ export default function AboutPage() {
         </div>
 
         {/* Story */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <h2 className="text-3xl font-extrabold font-display uppercase text-white">OUR HERITAGE & CRAFTSMANSHIP</h2>
-            <p className="text-[#bbbbbb] text-xs font-light leading-relaxed">
-              Founded in 2018 in Beverly Hills, LuxRide established a new benchmark for exotic car rentals. We eliminated non-transparent security deposits, excessive paperwork, and model substitution games.
-            </p>
-            <p className="text-[#bbbbbb] text-xs font-light leading-relaxed">
-              When you reserve a Porsche 911 GT3 RS or Ferrari F8 Tributo with LuxRide, you are guaranteed that exact vehicle, pristine, ceramic coated, and prepped to factory performance standards.
-            </p>
+        <div className="max-w-3xl mx-auto space-y-6 bg-[#1a1a1a] p-8 sm:p-12 border border-[#3c3c3c] text-center">
+          <h2 className="text-3xl font-extrabold font-display uppercase text-white">OUR HERITAGE & CRAFTSMANSHIP</h2>
+          <p className="text-[#bbbbbb] text-xs font-light leading-relaxed">
+            Founded in 2018 in Beverly Hills, LuxRide established a new benchmark for exotic car rentals. We eliminated non-transparent security deposits, excessive paperwork, and model substitution games.
+          </p>
+          <p className="text-[#bbbbbb] text-xs font-light leading-relaxed">
+            When you reserve a vehicle with LuxRide, you are guaranteed that exact vehicle, pristine, ceramic coated, and prepped to factory performance standards.
+          </p>
 
-            <div className="grid grid-cols-2 gap-4 pt-4">
-              <div className="spec-cell">
-                <div className="text-3xl font-black font-display text-white">500+</div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#7e7e7e]">PRISTINE FLEET CARS</div>
-              </div>
-              <div className="spec-cell">
-                <div className="text-3xl font-black font-display text-[#1c69d4]">100%</div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#7e7e7e]">MODEL MATCH GUARANTEE</div>
-              </div>
+          <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[#262626] max-w-md mx-auto">
+            <div className="spec-cell">
+              <div className="text-3xl font-black font-display text-white">500+</div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#7e7e7e]">PRISTINE FLEET CARS</div>
             </div>
-          </div>
-
-          <div className="relative border border-[#3c3c3c] h-[400px] bg-black">
-            <img
-              src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1200&q=80"
-              alt="LuxRide Fleet Garage"
-              className="w-full h-full object-cover"
-            />
+            <div className="spec-cell">
+              <div className="text-3xl font-black font-display text-[#1c69d4]">100%</div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#7e7e7e]">MODEL MATCH GUARANTEE</div>
+            </div>
           </div>
         </div>
 

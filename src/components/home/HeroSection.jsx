@@ -34,7 +34,7 @@ export default function HeroSection() {
             <div className="inline-flex items-center gap-3">
               <div className="m-stripe-badge" />
               <span className="text-xs font-bold uppercase tracking-[2px] text-white">
-                THE ULTIMATE EXOTIC FLEET
+                THE ULTIMATE RENTAL
               </span>
             </div>
 

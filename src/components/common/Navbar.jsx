@@ -30,7 +30,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'HOME', path: '/' },
-    { name: 'EXOTIC FLEET', path: '/cars' },
+    { name: 'RENTAL', path: '/cars' },
     { name: 'ABOUT', path: '/about' },
     { name: 'CONTACT', path: '/contact' },
   ];

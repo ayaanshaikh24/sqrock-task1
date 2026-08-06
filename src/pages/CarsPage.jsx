@@ -39,7 +39,7 @@ export default function CarsPage() {
   const [compareModalOpen, setCompareModalOpen] = useState(searchParams.get('compare') === 'true');
 
   useEffect(() => {
-    document.title = 'Exotic Fleet Catalog | LuxRide';
+    document.title = 'Rental Catalog | LuxRide';
     window.scrollTo(0, 0);
   }, []);
 

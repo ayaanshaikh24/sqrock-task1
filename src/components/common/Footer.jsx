@@ -77,7 +77,7 @@ export default function Footer() {
                 <Link to="/" className="hover:text-white transition-colors">HOME</Link>
               </li>
               <li>
-                <Link to="/cars" className="hover:text-white transition-colors">EXOTIC FLEET</Link>
+                <Link to="/cars" className="hover:text-white transition-colors">RENTAL</Link>
               </li>
               <li>
                 <Link to="/about" className="hover:text-white transition-colors">ABOUT LUXRIDE</Link>
